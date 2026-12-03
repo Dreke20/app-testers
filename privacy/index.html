@@ -26,6 +26,36 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/legal.css">
+  <script>
+    (function () {
+      var ENDPOINT = "https://applab-analytics.dreke20.workers.dev/event";
+      function send(payload) {
+        try {
+          var body = JSON.stringify(payload);
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon(ENDPOINT, body);
+          } else {
+            fetch(ENDPOINT, { method: "POST", body: body, keepalive: true, mode: "cors", credentials: "omit" });
+          }
+        } catch (e) {}
+      }
+      send({
+        type: "pageview",
+        path: location.pathname + location.search,
+        referrer: document.referrer || ""
+      });
+      document.addEventListener("click", function (e) {
+        var target = e.target && e.target.closest ? e.target.closest("a[data-track-event]") : null;
+        if (!target) return;
+        send({
+          type: "event",
+          name: target.getAttribute("data-track-event"),
+          path: location.pathname + location.search,
+          referrer: target.href || ""
+        });
+      }, true);
+    })();
+  </script>
 </head>
 <body>
   <div class="bg-fallback" aria-hidden="true"></div>
@@ -72,13 +102,14 @@
       <ul>
         <li>Google Fonts, for the typefaces on the pages.</li>
         <li>Google Apps Script, to receive forms and check-ins and to load the public tester counts and thank-you names.</li>
+        <li>Cloudflare Workers, to count anonymous page views and button clicks.</li>
         <li>jsDelivr, which serves the three.js library used for the homepage background animation.</li>
         <li>Links you can choose to follow: the App Lab tester Google Group, Google Play opt-in and store pages, Whop (for the $29 listing payment after we confirm a listing), Facebook, Instagram, LinkedIn, the app feature overviews, and each app’s own privacy policy.</li>
       </ul>
-      <p>We did not find any analytics, advertising, or tracking scripts on this site. If you pay on Whop, or use Google Group or Google Play, those services have their own privacy policies.</p>
+      <p>This site uses a free Cloudflare Worker we run to count page views and clicks on Join group, Become a tester, and Install buttons. It stores the page path, the button name, the time, and your country. It does not store your name, email, or IP address, and it does not use advertising cookies. A browser tracking blocker can prevent this. If you pay on Whop, or use Google Group or Google Play, those services have their own privacy policies.</p>
 
       <h2>How long we keep it</h2>
-      <p>We keep form and check-in records until you ask us to delete them, and we delete them when you ask. Email <a href="mailto:dirtysouthmarketingagency@gmail.com">dirtysouthmarketingagency@gmail.com</a>.</p>
+      <p>We keep form and check-in records until you ask us to delete them, and we delete them when you ask. Anonymous visit and click counts are kept so we can see which pages and buttons people use; they are not tied to your name or email. Email <a href="mailto:dirtysouthmarketingagency@gmail.com">dirtysouthmarketingagency@gmail.com</a>.</p>
 
       <h2>How to ask us to delete your information</h2>
       <p>Email <a href="mailto:dirtysouthmarketingagency@gmail.com">dirtysouthmarketingagency@gmail.com</a> and tell us what you want removed. You can also call <a href="tel:+14786639259">(478) 663-9259</a>. We’ll delete your form and check-in records from our Google Sheet, and we’ll take your name off the thank-you wall if it’s there.</p>

@@ -849,13 +849,43 @@
           "name": "What data does this page collect?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "This page doesn’t collect anything unless you send a form or check in as a tester. The feedback form asks which app you mean, a description, and optionally your email, device, and app version so we can follow up. The I’ve joined & opted in form asks for the Google account email you used to join the tester group, and optionally a first name for the thank-you wall. The listing form asks for your name, email, app name, Play link or package, how many testers you have, and a message. The build request form asks for your name, email, business or app name, app idea, platform, budget range, timeline, optional management package, and notes. Submissions go to our support inbox and a private list. We don’t sell this information. Opt-in emails are never shown on this page. Each app also has its own privacy policy, linked on its card and in the footer."
+            "text": "This page records anonymous page views and clicks on the Join group, Become a tester, and Install buttons (the page path, the button name, the time, and country — not your name, email, or IP address). It also collects information when you send a form or check in as a tester. The feedback form asks which app you mean, a description, and optionally your email, device, and app version so we can follow up. The I’ve joined & opted in form asks for the Google account email you used to join the tester group, and optionally a first name for the thank-you wall. The listing form asks for your name, email, app name, Play link or package, how many testers you have, and a message. The build request form asks for your name, email, business or app name, app idea, platform, budget range, timeline, optional management package, and notes. Submissions go to our support inbox and a private list. We don’t sell this information. Opt-in emails are never shown on this page. Each app also has its own privacy policy, linked on its card and in the footer."
           }
         }
       ]
     }
   ]
 }
+  </script>
+  <script>
+    (function () {
+      var ENDPOINT = "https://applab-analytics.dreke20.workers.dev/event";
+      function send(payload) {
+        try {
+          var body = JSON.stringify(payload);
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon(ENDPOINT, body);
+          } else {
+            fetch(ENDPOINT, { method: "POST", body: body, keepalive: true, mode: "cors", credentials: "omit" });
+          }
+        } catch (e) {}
+      }
+      send({
+        type: "pageview",
+        path: location.pathname + location.search,
+        referrer: document.referrer || ""
+      });
+      document.addEventListener("click", function (e) {
+        var target = e.target && e.target.closest ? e.target.closest("a[data-track-event]") : null;
+        if (!target) return;
+        send({
+          type: "event",
+          name: target.getAttribute("data-track-event"),
+          path: location.pathname + location.search,
+          referrer: target.href || ""
+        });
+      }, true);
+    })();
   </script>
 </head>
 <body>
@@ -981,9 +1011,9 @@
               <p class="app-cat">Tools · Android</p>
               <p>Compress photos, videos, and PDFs.</p>
               <p>
-                <a href="https://groups.google.com/g/dirtysouth-app-lab-testers">Join the tester Google Group</a>
-                <a href="https://play.google.com/apps/testing/com.shrinkpro.toolkit">Become a tester on Google Play</a>
-                <a href="https://play.google.com/store/apps/details?id=com.shrinkpro.toolkit">Install from Play</a>
+                <a href="https://groups.google.com/g/dirtysouth-app-lab-testers" data-track-event="join-shrinkpro">Join the tester Google Group</a>
+                <a href="https://play.google.com/apps/testing/com.shrinkpro.toolkit" data-track-event="optin-shrinkpro">Become a tester on Google Play</a>
+                <a href="https://play.google.com/store/apps/details?id=com.shrinkpro.toolkit" data-track-event="install-shrinkpro">Install from Play</a>
                 <a href="https://dreke20.github.io/whispers26-legal/shrinkpro/privacy.html">Privacy policy</a>
               </p>
             </article>
@@ -992,9 +1022,9 @@
               <p class="app-cat">Dating · Android</p>
               <p>Dating without the endless swipe. Match, then play in-chat games and take the date into the real world — trivia duels, 2 truths &amp; 1 lie, would you rather, and public-spot date quests, with safety tools built in.</p>
               <p>
-                <a href="https://groups.google.com/g/dirtysouth-app-lab-testers">Join the tester Google Group</a>
-                <a href="https://play.google.com/apps/testing/com.sparkquest.sparkquest">Become a tester on Google Play</a>
-                <a href="https://play.google.com/store/apps/details?id=com.sparkquest.sparkquest">Install from Play</a>
+                <a href="https://groups.google.com/g/dirtysouth-app-lab-testers" data-track-event="join-sparkquest">Join the tester Google Group</a>
+                <a href="https://play.google.com/apps/testing/com.sparkquest.sparkquest" data-track-event="optin-sparkquest">Become a tester on Google Play</a>
+                <a href="https://play.google.com/store/apps/details?id=com.sparkquest.sparkquest" data-track-event="install-sparkquest">Install from Play</a>
                 <a href="https://dreke20.github.io/SparkQuest/privacy.html">Privacy policy</a>
               </p>
             </article>
@@ -1003,9 +1033,9 @@
               <p class="app-cat">Lifestyle · Android</p>
               <p>Readings and chat.</p>
               <p>
-                <a href="https://groups.google.com/g/dirtysouth-app-lab-testers">Join the tester Google Group</a>
-                <a href="https://play.google.com/apps/testing/whispers.warnings">Become a tester on Google Play</a>
-                <a href="https://play.google.com/store/apps/details?id=whispers.warnings">Install from Play</a>
+                <a href="https://groups.google.com/g/dirtysouth-app-lab-testers" data-track-event="join-ww">Join the tester Google Group</a>
+                <a href="https://play.google.com/apps/testing/whispers.warnings" data-track-event="optin-ww">Become a tester on Google Play</a>
+                <a href="https://play.google.com/store/apps/details?id=whispers.warnings" data-track-event="install-ww">Install from Play</a>
                 <a href="https://dreke20.github.io/whispers26-legal/privacy-policy.html">Privacy policy</a>
               </p>
             </article>
@@ -1014,9 +1044,9 @@
               <p class="app-cat">Lifestyle · Android</p>
               <p>AI tarot and astrology readings.</p>
               <p>
-                <a href="https://groups.google.com/g/dirtysouth-app-lab-testers">Join the tester Google Group</a>
-                <a href="https://play.google.com/apps/testing/oraculum.dirtysouth">Become a tester on Google Play</a>
-                <a href="https://play.google.com/store/apps/details?id=oraculum.dirtysouth">Install from Play</a>
+                <a href="https://groups.google.com/g/dirtysouth-app-lab-testers" data-track-event="join-oraculum">Join the tester Google Group</a>
+                <a href="https://play.google.com/apps/testing/oraculum.dirtysouth" data-track-event="optin-oraculum">Become a tester on Google Play</a>
+                <a href="https://play.google.com/store/apps/details?id=oraculum.dirtysouth" data-track-event="install-oraculum">Install from Play</a>
                 <a href="https://oracalum.netlify.app/privacy">Privacy policy</a>
               </p>
             </article>
@@ -1025,9 +1055,9 @@
               <p class="app-cat">Business / Booking · Android</p>
               <p>Appointment booking for any service business. Connect with an invite code, then book, join the waitlist or check in.</p>
               <p>
-                <a href="https://groups.google.com/g/dirtysouth-app-lab-testers">Join the tester Google Group</a>
-                <a href="https://play.google.com/apps/testing/com.dirtysouth.prismbook">Become a tester on Google Play</a>
-                <a href="https://play.google.com/store/apps/details?id=com.dirtysouth.prismbook">Install from Play</a>
+                <a href="https://groups.google.com/g/dirtysouth-app-lab-testers" data-track-event="join-prismbook">Join the tester Google Group</a>
+                <a href="https://play.google.com/apps/testing/com.dirtysouth.prismbook" data-track-event="optin-prismbook">Become a tester on Google Play</a>
+                <a href="https://play.google.com/store/apps/details?id=com.dirtysouth.prismbook" data-track-event="install-prismbook">Install from Play</a>
                 <a href="https://prismbook.dirtysouthagency.com/privacy">Privacy policy</a>
               </p>
             </article>
@@ -1422,7 +1452,7 @@
           </details>
           <details>
             <summary>What data does this page collect?</summary>
-            <p>This page doesn’t collect anything unless you send a form or check in as a tester. The feedback form asks which app you mean, a description, and optionally your email, device, and app version so we can follow up. The I’ve joined &amp; opted in form asks for the Google account email you used to join the tester group, and optionally a first name for the thank-you wall. The listing form asks for your name, email, app name, Play link or package, how many testers you have, and a message. The build request form asks for your name, email, business or app name, app idea, platform, budget range, timeline, optional management package, and notes. Submissions go to our support inbox and a private list. We don’t sell this information. Opt-in emails are never shown on this page. Each app also has its own privacy policy, linked on its card and in the footer.</p>
+            <p>This page records anonymous page views and clicks on the Join group, Become a tester, and Install buttons (the page path, the button name, the time, and country — not your name, email, or IP address). It also collects information when you send a form or check in as a tester. The feedback form asks which app you mean, a description, and optionally your email, device, and app version so we can follow up. The I’ve joined &amp; opted in form asks for the Google account email you used to join the tester group, and optionally a first name for the thank-you wall. The listing form asks for your name, email, app name, Play link or package, how many testers you have, and a message. The build request form asks for your name, email, business or app name, app idea, platform, budget range, timeline, optional management package, and notes. Submissions go to our support inbox and a private list. We don’t sell this information. Opt-in emails are never shown on this page. Each app also has its own privacy policy, linked on its card and in the footer.</p>
           </details>
         </div>
       </div>
@@ -1622,17 +1652,30 @@
       return node;
     }
 
-    function linkButton(href, label, className) {
+    function trackSlug(app) {
+      const name = app && app.name ? app.name : "";
+      if (name.indexOf("Whispers") === 0) return "ww";
+      if (name.indexOf("SparkQuest") === 0) return "sparkquest";
+      if (name.indexOf("ShrinkPro") === 0) return "shrinkpro";
+      if (name.indexOf("Oraculum") === 0) return "oraculum";
+      if (name.indexOf("PrismBook") === 0) return "prismbook";
+      if (name.indexOf("RingSummit") === 0) return "ringsummit";
+      return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "app";
+    }
+
+    function linkButton(href, label, className, eventName) {
       if (!href) {
         return el("div", { class: "soon", text: label + " coming soon — check back" });
       }
-      return el("a", {
+      const attrs = {
         class: "btn " + (className || ""),
         href: href,
         target: "_blank",
         rel: "noopener noreferrer",
         text: label
-      });
+      };
+      if (eventName) attrs["data-track-event"] = eventName;
+      return el("a", attrs);
     }
 
     // Tester tracker: update testers (opted-in count) and testStart (YYYY-MM-DD, the day the group hit 12) per app.
@@ -2093,13 +2136,14 @@
       }
 
       const actions = el("div", { class: "actions" });
+      const slug = trackSlug(app);
       if (app.groupUrl) {
-        actions.appendChild(linkButton(app.groupUrl, "Join the tester group", "btn-primary js-gated"));
+        actions.appendChild(linkButton(app.groupUrl, "Join the tester group", "btn-primary js-gated", "join-" + slug));
       } else {
         actions.appendChild(el("div", { class: "soon", text: "Group coming soon — check back" }));
       }
-      actions.appendChild(linkButton(app.optInUrl, "Become a tester", "js-gated"));
-      actions.appendChild(linkButton(app.playUrl, "Install from Play Store", "js-gated"));
+      actions.appendChild(linkButton(app.optInUrl, "Become a tester", "js-gated", "optin-" + slug));
+      actions.appendChild(linkButton(app.playUrl, "Install from Play Store", "js-gated", "install-" + slug));
       const features = featuresButton(app);
       if (features) actions.appendChild(features);
       actions.appendChild(el("a", {
