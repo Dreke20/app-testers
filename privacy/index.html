@@ -8,19 +8,19 @@
   <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <title>Privacy — Dirty South’s App Lab</title>
-  <meta name="description" content="What Dirty South’s App Lab collects: form fields, tester check-ins, and Google Sheets storage. We don’t sell this information. This page is a template, not legal advice.">
+  <meta name="description" content="What Dirty South’s App Lab collects: form fields, tester check-ins, and Google Sheets storage. We don’t sell this information.">
   <link rel="canonical" href="https://apps.dirtysouthagency.com/privacy/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="Dirty South’s App Lab">
   <meta property="og:title" content="Privacy — Dirty South’s App Lab">
-  <meta property="og:description" content="What Dirty South’s App Lab collects: form fields, tester check-ins, and Google Sheets storage. We don’t sell this information. This page is a template, not legal advice.">
+  <meta property="og:description" content="What Dirty South’s App Lab collects: form fields, tester check-ins, and Google Sheets storage. We don’t sell this information.">
   <meta property="og:url" content="https://apps.dirtysouthagency.com/privacy/">
   <meta property="og:image" content="https://apps.dirtysouthagency.com/assets/applab-logo.png">
   <meta property="og:image:alt" content="Dirty South’s App Lab logo">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Privacy — Dirty South’s App Lab">
-  <meta name="twitter:description" content="What Dirty South’s App Lab collects: form fields, tester check-ins, and Google Sheets storage. We don’t sell this information. This page is a template, not legal advice.">
+  <meta name="twitter:description" content="What Dirty South’s App Lab collects: form fields, tester check-ins, and Google Sheets storage. We don’t sell this information.">
   <meta name="twitter:image" content="https://apps.dirtysouthagency.com/assets/applab-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,7 +45,7 @@
         referrer: document.referrer || ""
       });
       document.addEventListener("click", function (e) {
-        var target = e.target && e.target.closest ? e.target.closest("a[data-track-event]") : null;
+        var target = e.target && e.target.closest ? e.target.closest("a[data-track-event], button[data-track-event]") : null;
         if (!target) return;
         send({
           type: "event",
@@ -71,8 +71,10 @@
       <div class="nav-links">
         <a href="../#how">How it works</a>
         <a href="../#apps-section">Apps</a>
-        <a href="../#faq">FAQ</a>
+        <a href="../developers/">Developers</a>
+        <a href="../guides/">Guides</a>
         <a href="../#list">List your app</a>
+        <a href="../#faq">FAQ</a>
         <a href="../#build">Build an app</a>
         <a class="social-link" href="https://www.facebook.com/profile.php?id=61596920212174" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>Facebook</a>
         <a class="nav-feedback" href="../feedback/">Send feedback</a>
@@ -82,20 +84,22 @@
 
   <main id="content" class="legal">
     <div class="wrap">
-      <p class="legal-notice">Template, not legal advice. Last updated Nov 26, 2026.</p>
+      <p class="page-kicker">Last updated December 16, 2026</p>
       <h1>Privacy</h1>
       <p>This page covers the App Lab website at <a href="https://apps.dirtysouthagency.com/">apps.dirtysouthagency.com</a>, run by Dirty South Marketing Agency in Macon, Georgia. It does not cover the Android apps themselves. Each app has its own privacy policy, linked on its card and in the footer.</p>
       <p>We don’t collect anything from you unless you send a form or check in as a tester. We don’t sell this information. Testers must be 18 or older.</p>
 
       <h2>What this site collects</h2>
       <p><strong>Feedback form.</strong> Which app, the type (Bug, Idea, or Other), a description of what happened, and optionally your email, device / Android version, and app version.</p>
-      <p><strong>I’ve joined &amp; opted in (check-in).</strong> The Google account email you used to join the tester group, the app you checked in for, and optionally a first name for the thank-you wall. Your email is stored privately and is never shown on this page. If you give a first name, it may appear on the public thank-you wall.</p>
-      <p><strong>Listing request form.</strong> Your name, email, app name, and optionally a Play Store link or package name, how many testers you have now, and a message.</p>
+      <p><strong>I’ve joined &amp; opted in (check-in).</strong> The Google account email you used to join the tester group, the app you checked in for, optionally a first name for the thank-you wall, and a referral code if the page address included one. Your email is stored privately and is never shown on this page. If you give a first name, it may appear on the public thank-you wall.</p>
+      <p><strong>Listing request form.</strong> Your name, email, app name, and optionally a Play Store link or package name, how many testers you have now, a message, and a referral code if the page address included one.</p>
+      <p><strong>Points waitlist.</strong> Your name, email, and optionally an app name, plus a referral code if one was on the page address. Joining the waitlist does not create a points balance. The points system is not running yet.</p>
       <p><strong>Build request form.</strong> Your name, email, business or app name, app idea, platform, budget range, timeline, and optionally a management package and notes.</p>
+      <p><strong>On this device only.</strong> The how-to-join checklist, the 14-day check-in helper, and the production-access worksheet are saved in this browser’s local storage. They are not sent to us. After a check-in, the site also stores the Google account email you typed in local storage on this device so the card can remember you checked in. The 18+ box is only used on the page to unlock the sign-up buttons. It is not sent to us.</p>
 
       <h2>Where it’s stored</h2>
       <p>Form and check-in submissions are sent to a Google Apps Script web app and stored in Google Sheets. If that script can’t be reached, the site may open an email to <a href="mailto:dirtysouthmarketingagency@gmail.com">dirtysouthmarketingagency@gmail.com</a> with the same details.</p>
-      <p>The how-to-join checklist on each app card stays on this device only, in your browser’s local storage. After a check-in, the site also stores that Google account email in local storage on this device so the card can remember you checked in. The 18+ box is only used on the page to unlock the sign-up buttons. It is not sent to us.</p>
+      <p>If you open the site with a <code>?ref=</code> code, that code is kept for the browser session and added to the Join and Become a tester links, and to the check-in, listing, and waitlist submissions. It is a label. It is not a payment.</p>
 
       <h2>Third parties</h2>
       <p>This site loads or links to:</p>
@@ -104,9 +108,9 @@
         <li>Google Apps Script, to receive forms and check-ins and to load the public tester counts and thank-you names.</li>
         <li>Cloudflare Workers, to count anonymous page views and button clicks.</li>
         <li>jsDelivr, which serves the three.js library used for the homepage background animation.</li>
-        <li>Links you can choose to follow: the App Lab tester Google Group, Google Play opt-in and store pages, Whop (for the $29 listing payment after we confirm a listing), Facebook, Instagram, LinkedIn, the app feature overviews, and each app’s own privacy policy.</li>
+        <li>Links you can choose to follow: the App Lab tester Google Group, Google Play opt-in and store pages, Facebook, Instagram, LinkedIn, the app feature overviews, and each app’s own privacy policy.</li>
       </ul>
-      <p>This site uses a free Cloudflare Worker we run to count page views and clicks on Join group, Become a tester, and Install buttons. It stores the page path, the button name, the time, and your country. It does not store your name, email, or IP address, and it does not use advertising cookies. A browser tracking blocker can prevent this. If you pay on Whop, or use Google Group or Google Play, those services have their own privacy policies.</p>
+      <p>This site uses a free Cloudflare Worker we run to count page views and clicks on tracked buttons, including Join group, Become a tester, and Install. It stores the page path, the button name, the time, and your country. It does not store your name, email, or IP address, and it does not use advertising cookies. A browser tracking blocker can prevent this. If you use Google Group or Google Play, those services have their own privacy policies.</p>
 
       <h2>How long we keep it</h2>
       <p>We keep form and check-in records until you ask us to delete them, and we delete them when you ask. Anonymous visit and click counts are kept so we can see which pages and buttons people use; they are not tied to your name or email. Email <a href="mailto:dirtysouthmarketingagency@gmail.com">dirtysouthmarketingagency@gmail.com</a>.</p>
@@ -128,10 +132,14 @@
         <div class="footer-brand"><img src="../assets/applab-logo-256.png" width="24" height="24" alt="">Built by Dirty South Marketing Agency, Macon GA</div>
         <div class="footer-nav">
           <a href="../#apps-section">Test apps</a>
+          <a href="../developers/">Developers</a>
+          <a href="../guides/">Guides</a>
+          <a href="../check-in/">14-day check-in</a>
+          <a href="../production-worksheet/">Production worksheet</a>
           <a href="../#list">List your app</a>
           <a href="../#build">Build an app</a>
           <a href="../#faq">FAQ</a>
-          <a href="../feedback/">Feedback</a>
+          <a href="../feedback/" class="nav-feedback">Feedback</a>
           <a href="../terms/">Terms</a>
           <a href="../privacy/" aria-current="page">Privacy</a>
           <nav class="social-links footer-social" aria-label="Social media">
@@ -151,5 +159,6 @@
         </p></div>
     </div>
   </footer>
+  <script src="../assets/ref.js"></script>
 </body>
 </html>

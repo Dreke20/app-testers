@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <title>Play Console troubleshooting — Dirty South’s App Lab</title>
+  <meta name="description" content="Fixes when a closed test shows App not found or item not available: join the tester list, opt in on the web link, use the same Google account, and wait.">
+  <link rel="canonical" href="https://apps.dirtysouthagency.com/guides/troubleshooting/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Dirty South’s App Lab">
+  <meta property="og:title" content="Play Console troubleshooting — Dirty South’s App Lab">
+  <meta property="og:description" content="Fixes when a closed test shows App not found or item not available: join the tester list, opt in on the web link, use the same Google account, and wait.">
+  <meta property="og:url" content="https://apps.dirtysouthagency.com/guides/troubleshooting/">
+  <meta property="og:image" content="https://apps.dirtysouthagency.com/assets/applab-logo.png">
+  <meta property="og:image:alt" content="Dirty South’s App Lab logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Play Console troubleshooting — Dirty South’s App Lab">
+  <meta name="twitter:description" content="Fixes when a closed test shows App not found or item not available: join the tester list, opt in on the web link, use the same Google account, and wait.">
+  <meta name="twitter:image" content="https://apps.dirtysouthagency.com/assets/applab-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/legal.css">
+  <script src="../../assets/ref.js"></script>
+  <script>
+    (function () {
+      var ENDPOINT = "https://applab-analytics.dreke20.workers.dev/event";
+      function send(payload) {
+        try {
+          var body = JSON.stringify(payload);
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon(ENDPOINT, body);
+          } else {
+            fetch(ENDPOINT, { method: "POST", body: body, keepalive: true, mode: "cors", credentials: "omit" });
+          }
+        } catch (e) {}
+      }
+      send({
+        type: "pageview",
+        path: location.pathname + location.search,
+        referrer: document.referrer || ""
+      });
+      document.addEventListener("click", function (e) {
+        var target = e.target && e.target.closest ? e.target.closest("a[data-track-event], button[data-track-event]") : null;
+        if (!target) return;
+        send({
+          type: "event",
+          name: target.getAttribute("data-track-event"),
+          path: location.pathname + location.search,
+          referrer: target.getAttribute("href") || ""
+        });
+      }, true);
+    })();
+  </script>
+</head>
+<body>
+  <div class="bg-fallback" aria-hidden="true"></div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+  <a href="#content" class="skip-link">Skip to content</a>
+  <nav class="site-nav" aria-label="Page">
+    <div class="nav-inner">
+      <a href="../../" class="nav-brand">
+        <img src="../../assets/applab-logo-256.png" width="30" height="30" alt="">
+        Dirty South’s App Lab
+      </a>
+      <div class="nav-links">
+        <a href="../../#how">How it works</a>
+        <a href="../../#apps-section">Apps</a>
+        <a href="../../developers/">Developers</a>
+        <a href="../../guides/" aria-current="page">Guides</a>
+        <a href="../../#list">List your app</a>
+        <a href="../../feedback/" class="nav-feedback">Feedback</a>
+      </div>
+    </div>
+  </nav>
+  <main id="content" class="legal">
+    <div class="wrap">
+
+      <p class="page-kicker">Guide</p>
+      <h1>Play Console setup and troubleshooting</h1>
+      <p>Most “I can’t install it” reports are an opt-in step that has not happened yet. The checks below follow <a href="https://support.google.com/googleplay/android-developer/answer/9845334" target="_blank" rel="noopener noreferrer">Set up an open, closed, or internal test</a> and <a href="https://support.google.com/googleplay/android-developer/answer/7550024" target="_blank" rel="noopener noreferrer">Distribute app releases to specific countries</a>. Testers often see the words “App not found” or “item not available.” Those exact phrases are what people report. Google’s help article describes the causes in the steps below, not as a single error code.</p>
+
+      <h2>If you are the tester</h2>
+      <ol class="steps-list">
+        <li><strong>Join the Google Group or the email list first.</strong> For a closed test that uses a Google Group, Google says you must join the group before you opt in. If the developer used an email list, the account you are using has to be on that list.</li>
+        <li><strong>Opt in on the web link.</strong> Open the testing link (it looks like play.google.com/apps/testing/ plus the package name) and opt in. Installing from search does not work for a closed test before production. Google says testers cannot find that app by searching Play, so the store link has to be shared after you opt in.</li>
+        <li><strong>Use the same Google account as the Play Store.</strong> The browser, the group, and the Play Store app need to be the account that was invited. If the phone has several accounts, open the Play Store profile icon and check which one is current.</li>
+        <li><strong>Wait.</strong> The first time a test is published, Google says the link can take several hours. Changes to the tester list or the release can take several hours too. Opting in and refreshing once is not the same as waiting that out.</li>
+        <li><strong>Leave an internal test if you joined one.</strong> A person opted into the internal track is not eligible for the closed test until they opt out of internal and then opt in to closed.</li>
+      </ol>
+      <p>The <a href="../../check-in/" data-track-event="checkin-helper">14-day check-in helper</a> is only useful after the app actually opens. It does not fix an install error, and it does not tell Google you tested.</p>
+
+      <h2>If Play mentions your country</h2>
+      <p>Country targeting uses the country on the Play account, not the country you are standing in. If that country is not on the closed track’s Countries / regions tab, the install will not be offered. The developer fixes this in Play Console. Clearing a cache on the phone does not add a country. Details are in Google’s country targeting article linked above.</p>
+
+      <h2>If you are the developer</h2>
+      <ul class="steps-list">
+        <li>The opt-in link is hidden while the app is Draft or Pending publication. It shows when the status is Published.</li>
+        <li>You have to send the link. Play Console does not mail it to the list.</li>
+        <li>An extra closed track cannot set countries. Use the main closed track for that. See <a href="../closed-testing-setup/">setup</a>.</li>
+        <li>A paid app still has to be purchased for a closed test. Internal testing is the track where testers can install a paid app without paying.</li>
+        <li>Play serves the highest version code that fits the device and that the person is eligible to receive. If the app excludes that device, they will not get a build. The setup article’s section on version codes is the reference.</li>
+        <li>Test feedback does not change the public star rating, and testers cannot leave a public review on the test version. Don’t ask them to.</li>
+      </ul>
+
+      <h2>What App Lab can see</h2>
+      <p>A check-in on this website is a self-report. We cannot see Google’s opted-in list from the browser. A card that says “as of Nov 26, 2026” is a hand-written count from that date, not a live Play Console number.</p>
+
+      <h2>Sources</h2>
+      <ul class="source-list">
+        <li><a href="https://support.google.com/googleplay/android-developer/answer/9845334" target="_blank" rel="noopener noreferrer">Set up an open, closed, or internal test</a></li>
+        <li><a href="https://support.google.com/googleplay/android-developer/answer/7550024" target="_blank" rel="noopener noreferrer">Distribute app releases to specific countries</a></li>
+        <li><a href="https://support.google.com/googleplay/android-developer/answer/14151465" target="_blank" rel="noopener noreferrer">App testing requirements for new personal developer accounts</a></li>
+      </ul>
+      <p><a href="../">All guides</a></p>
+
+    </div>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand"><img src="../../assets/applab-logo-256.png" width="24" height="24" alt="">Built by Dirty South Marketing Agency, Macon GA</div>
+        <div class="footer-nav">
+          <a href="../../#apps-section">Test apps</a>
+          <a href="../../developers/">Developers</a>
+          <a href="../../guides/" aria-current="page">Guides</a>
+          <a href="../../check-in/">14-day check-in</a>
+          <a href="../../production-worksheet/">Production worksheet</a>
+          <a href="../../#list">List your app</a>
+          <a href="../../feedback/" class="nav-feedback">Feedback</a>
+          <a href="../../terms/">Terms</a>
+          <a href="../../privacy/">Privacy</a>
+        </div>
+      </div>
+      <p class="footer-meta">Support: <a href="mailto:dirtysouthmarketingagency@gmail.com">dirtysouthmarketingagency@gmail.com</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

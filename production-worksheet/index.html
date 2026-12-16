@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <title>Production-access worksheet — Dirty South’s App Lab</title>
+  <meta name="description" content="Draft answers for Google Play’s production-access questions. Fields stay in this browser, and you can copy them all at once.">
+  <link rel="canonical" href="https://apps.dirtysouthagency.com/production-worksheet/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Dirty South’s App Lab">
+  <meta property="og:title" content="Production-access worksheet — Dirty South’s App Lab">
+  <meta property="og:description" content="Draft answers for Google Play’s production-access questions. Fields stay in this browser, and you can copy them all at once.">
+  <meta property="og:url" content="https://apps.dirtysouthagency.com/production-worksheet/">
+  <meta property="og:image" content="https://apps.dirtysouthagency.com/assets/applab-logo.png">
+  <meta property="og:image:alt" content="Dirty South’s App Lab logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Production-access worksheet — Dirty South’s App Lab">
+  <meta name="twitter:description" content="Draft answers for Google Play’s production-access questions. Fields stay in this browser, and you can copy them all at once.">
+  <meta name="twitter:image" content="https://apps.dirtysouthagency.com/assets/applab-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/legal.css">
+  <script src="../assets/ref.js"></script>
+  <script>
+    (function () {
+      var ENDPOINT = "https://applab-analytics.dreke20.workers.dev/event";
+      function send(payload) {
+        try {
+          var body = JSON.stringify(payload);
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon(ENDPOINT, body);
+          } else {
+            fetch(ENDPOINT, { method: "POST", body: body, keepalive: true, mode: "cors", credentials: "omit" });
+          }
+        } catch (e) {}
+      }
+      send({
+        type: "pageview",
+        path: location.pathname + location.search,
+        referrer: document.referrer || ""
+      });
+      document.addEventListener("click", function (e) {
+        var target = e.target && e.target.closest ? e.target.closest("a[data-track-event], button[data-track-event]") : null;
+        if (!target) return;
+        send({
+          type: "event",
+          name: target.getAttribute("data-track-event"),
+          path: location.pathname + location.search,
+          referrer: target.getAttribute("href") || ""
+        });
+      }, true);
+    })();
+  </script>
+</head>
+<body>
+  <div class="bg-fallback" aria-hidden="true"></div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+  <a href="#content" class="skip-link">Skip to content</a>
+  <nav class="site-nav" aria-label="Page">
+    <div class="nav-inner">
+      <a href="../" class="nav-brand">
+        <img src="../assets/applab-logo-256.png" width="30" height="30" alt="">
+        Dirty South’s App Lab
+      </a>
+      <div class="nav-links">
+        <a href="../#how">How it works</a>
+        <a href="../#apps-section">Apps</a>
+        <a href="../developers/">Developers</a>
+        <a href="../guides/">Guides</a>
+        <a href="../#list">List your app</a>
+        <a href="../feedback/" class="nav-feedback">Feedback</a>
+      </div>
+    </div>
+  </nav>
+  <main id="content" class="legal">
+    <div class="wrap">
+
+      <p class="page-kicker">On this device only</p>
+      <h1>Production-access worksheet</h1>
+      <p>Play Console asks about your closed test, your app, and whether it is ready for production. The fields below follow that shape in our own words. They are not Google’s form. Nothing you type is sent to Google or to App Lab. Copy the text and paste what you want into Play Console.</p>
+      <p>Meeting 12 opted-in testers for 14 days is what lets you apply. It is not an approval. The questions Google actually shows are described in <a href="../guides/production-access/">Applying for production access</a>, which links the official help page.</p>
+      <form id="worksheet" class="sheet">
+        <h2 class="sheet-section">About the closed test</h2>
+        <label>How did finding testers go?
+          <select name="recruit" id="recruit">
+            <option value="">Choose one</option>
+            <option>Easier than I expected</option>
+            <option>About what I expected</option>
+            <option>Harder than I expected</option>
+            <option>The test is not finished</option>
+          </select>
+        </label>
+        <label>Did testers use the parts of the app you care about? What did they skip?
+          <textarea name="features" id="features" rows="4"></textarea>
+        </label>
+        <label>Did they use it the way you expect someone to use it after launch? What was different?
+          <textarea name="behavior" id="behavior" rows="4"></textarea>
+        </label>
+        <label>What did testers tell you, and how did those notes reach you?
+          <textarea name="feedback" id="feedback" rows="4" placeholder="Email, this site, Play’s testing feedback, a chat, or something else"></textarea>
+        </label>
+        <h2 class="sheet-section">About the app</h2>
+        <label>Who is it for? Name the kind of person, not “everyone.”
+          <textarea name="audience" id="audience" rows="3"></textarea>
+        </label>
+        <label>What does that person get from it? If it is a game, what is distinct about playing it?
+          <textarea name="value" id="value" rows="4"></textarea>
+        </label>
+        <label>About how many installs do you expect in the first year? This is your estimate. Play Console has its own list of ranges.
+          <input name="installs" id="installs" type="text" inputmode="text" placeholder="Your estimate">
+        </label>
+        <h2 class="sheet-section">Ready to apply</h2>
+        <label>What did you change because of the closed test?
+          <textarea name="changes" id="changes" rows="4"></textarea>
+        </label>
+        <label>How did you decide the app was ready to apply?
+          <textarea name="ready" id="ready" rows="4"></textarea>
+        </label>
+        <div class="sheet-actions">
+          <button class="btn btn-primary" type="button" id="copy-all" data-track-event="worksheet-copy">Copy all</button>
+          <button class="btn" type="button" id="clear-sheet">Clear this worksheet</button>
+        </div>
+        <p class="form-status" id="sheet-status" role="status"></p>
+      </form>
+
+    </div>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand"><img src="../assets/applab-logo-256.png" width="24" height="24" alt="">Built by Dirty South Marketing Agency, Macon GA</div>
+        <div class="footer-nav">
+          <a href="../#apps-section">Test apps</a>
+          <a href="../developers/">Developers</a>
+          <a href="../guides/">Guides</a>
+          <a href="../check-in/">14-day check-in</a>
+          <a href="../production-worksheet/" aria-current="page">Production worksheet</a>
+          <a href="../#list">List your app</a>
+          <a href="../feedback/" class="nav-feedback">Feedback</a>
+          <a href="../terms/">Terms</a>
+          <a href="../privacy/">Privacy</a>
+        </div>
+      </div>
+      <p class="footer-meta">Support: <a href="mailto:dirtysouthmarketingagency@gmail.com">dirtysouthmarketingagency@gmail.com</a></p>
+    </div>
+  </footer>
+
+<script>
+(function () {
+  var KEY = "applab-production-worksheet";
+  var form = document.getElementById("worksheet");
+  var status = document.getElementById("sheet-status");
+  var fields = ["recruit", "features", "behavior", "feedback", "audience", "value", "installs", "changes", "ready"];
+  var labels = {
+    recruit: "How finding testers went",
+    features: "Did testers use the important parts, and what they skipped",
+    behavior: "Did use match the way you expect after launch",
+    feedback: "Feedback you received, and how it reached you",
+    audience: "Who the app is for",
+    value: "What that person gets from it",
+    installs: "Your first-year install estimate",
+    changes: "What you changed because of the closed test",
+    ready: "How you decided it was ready to apply"
+  };
+
+  function read() {
+    var data = {};
+    fields.forEach(function (id) {
+      data[id] = document.getElementById(id).value;
+    });
+    return data;
+  }
+  function write(data) {
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (err) {}
+  }
+  function load() {
+    var data = {};
+    try { data = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (err) { data = {}; }
+    fields.forEach(function (id) {
+      if (typeof data[id] === "string") document.getElementById(id).value = data[id];
+    });
+  }
+  function textOf(data) {
+    var lines = [
+      "Production access notes",
+      "Saved on this device. Not sent to Google.",
+      ""
+    ];
+    fields.forEach(function (id) {
+      lines.push(labels[id] + ":");
+      lines.push((data[id] || "").trim() || "(blank)");
+      lines.push("");
+    });
+    return lines.join("\n").trim() + "\n";
+  }
+  load();
+  form.addEventListener("input", function () { write(read()); });
+  form.addEventListener("change", function () { write(read()); });
+  document.getElementById("copy-all").addEventListener("click", function () {
+    var text = textOf(read());
+    function done(ok) {
+      status.textContent = ok ? "Copied. Paste it into your own notes, then into Play Console." : "Copy didn’t go through. Select the text from a backup prompt.";
+      status.className = "form-status" + (ok ? " is-ok" : " is-err");
+      if (!ok) window.prompt("Copy this text:", text);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () { done(false); });
+    } else {
+      done(false);
+    }
+  });
+  document.getElementById("clear-sheet").addEventListener("click", function () {
+    if (!window.confirm("Clear the worksheet saved on this device?")) return;
+    fields.forEach(function (id) { document.getElementById(id).value = ""; });
+    try { localStorage.removeItem(KEY); } catch (err) {}
+    status.textContent = "Cleared on this device.";
+    status.className = "form-status";
+  });
+})();
+</script>
+
+</body>
+</html>

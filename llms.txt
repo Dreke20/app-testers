@@ -1,6 +1,6 @@
 # Dirty South’s App Lab
 
-> Android closed-testing signup for Dirty South apps, plus a way for indie developers to list an app and for local businesses to request a custom Android build. Built by Dirty South Marketing Agency in Macon, GA.
+> Free closed-testing help for indie Android developers who need 12 testers for 14 days, plus signup to test Dirty South’s own apps. Built by Dirty South Marketing Agency in Macon, GA.
 
 Dirty South’s App Lab is at https://apps.dirtysouthagency.com/. These Android apps are in Google Play closed testing. The steps are the same for every app. There are no fake installs and no paid reviews.
 
@@ -17,6 +17,15 @@ Parent organization: Dirty South Marketing Agency (https://dirtysouthagency.com/
 ## Site pages
 
 - Home: https://apps.dirtysouthagency.com/
+- Developers: https://apps.dirtysouthagency.com/developers/
+- Guides: https://apps.dirtysouthagency.com/guides/
+- How to get 12 testers: https://apps.dirtysouthagency.com/guides/get-12-testers/
+- The 14-day closed testing rule: https://apps.dirtysouthagency.com/guides/14-day-closed-testing/
+- Applying for production access: https://apps.dirtysouthagency.com/guides/production-access/
+- Play Console closed testing setup: https://apps.dirtysouthagency.com/guides/closed-testing-setup/
+- Play Console troubleshooting: https://apps.dirtysouthagency.com/guides/troubleshooting/
+- 14-day check-in helper: https://apps.dirtysouthagency.com/check-in/
+- Production-access worksheet: https://apps.dirtysouthagency.com/production-worksheet/
 - Feedback: https://apps.dirtysouthagency.com/feedback/
 - Terms of use: https://apps.dirtysouthagency.com/terms/
 - Privacy: https://apps.dirtysouthagency.com/privacy/
@@ -32,9 +41,9 @@ Use the same Google account that is signed in on your phone’s Play Store for e
 3. Wait a few minutes, then install the app from its Play Store link. The store page stays hidden until you have opted in.
 4. Stay opted in, keep the app installed, and open it for about 1 minute every day during the 14-day closed test.
 
-Google Play requires at least 12 testers to stay opted in for 14 consecutive days before a new personal developer account can apply for production. Uninstalling or leaving early can reset that clock. Joining a closed test and installing the app is free. Tests are Android only, through Google Play, and are not available on iPhone.
+For a personal Play Console account created after November 13, 2023, Google requires a closed test with at least 12 testers opted in continuously for 14 days before you can apply for production. A tester who opts out before those 14 days are consecutive does not count. The daily open is what App Lab asks of testers. Joining a closed test and installing the app is free. Tests are Android only, through Google Play, and are not available on iPhone.
 
-This site does not pay for installs, ratings, or Play Store reviews. It does not guarantee a tester count or Google’s approval.
+This site does not pay for installs, ratings, or Play Store reviews. It does not trade ratings or reviews. It does not guarantee a tester count or Google’s approval.
 
 ## Apps you can test
 
@@ -51,9 +60,13 @@ Feature overviews (where listed): https://features.dirtysouthagency.com/shrinkpr
 
 ## List your app
 
-For indie Android developers who need 12 testers to stay opted in for 14 days before they can apply for Google Play production access. A listing includes an app card on App Lab, Google Group and opt-in steps, a live tester tracker, daily-open reminders, and a weekly feedback and bug report.
+For indie Android developers who need 12 testers opted in for 14 days before they can apply for Google Play production access. Listing is free. There is no per-app fee. Requests are approved by hand. A listing can include an app card on App Lab, Google Group and opt-in steps, a tester tracker labeled with the date the count was set, a reminder to open the app daily, and a weekly feedback and bug report.
 
-Founding offer: the first 20 apps are free, then $29 per app. App Lab recruits real testers. It does not guarantee a tester count or Google’s approval, and never pays for installs or reviews.
+A points system is coming later: developers would earn points by testing other developers’ apps and spend points to get their own app tested. It is not running. There is a waitlist. There is no points balance yet.
+
+App Lab recruits real testers. It does not guarantee a tester count or Google’s approval, and never pays for installs, ratings, or reviews. Nobody trades a rating or a review for a test.
+
+Guide pages link to Google’s Play Console Help for the 12-tester rule, closed-test setup, country availability, and production access. The 14-day check-in helper and the production-access worksheet stay in the browser and are not uploaded.
 
 ## Request an app (custom Android builds)
 
