@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <title>14-day check-in helper — Dirty South’s App Lab</title>
+  <meta name="description" content="A private 14-day checklist for testers. It saves which days you opened the app in this browser only. It is not sent to Google.">
+  <link rel="canonical" href="https://apps.dirtysouthagency.com/check-in/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Dirty South’s App Lab">
+  <meta property="og:title" content="14-day check-in helper — Dirty South’s App Lab">
+  <meta property="og:description" content="A private 14-day checklist for testers. It saves which days you opened the app in this browser only. It is not sent to Google.">
+  <meta property="og:url" content="https://apps.dirtysouthagency.com/check-in/">
+  <meta property="og:image" content="https://apps.dirtysouthagency.com/assets/applab-logo.png">
+  <meta property="og:image:alt" content="Dirty South’s App Lab logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="14-day check-in helper — Dirty South’s App Lab">
+  <meta name="twitter:description" content="A private 14-day checklist for testers. It saves which days you opened the app in this browser only. It is not sent to Google.">
+  <meta name="twitter:image" content="https://apps.dirtysouthagency.com/assets/applab-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/legal.css">
+  <script src="../assets/ref.js"></script>
+  <script>
+    (function () {
+      var ENDPOINT = "https://applab-analytics.dreke20.workers.dev/event";
+      function send(payload) {
+        try {
+          var body = JSON.stringify(payload);
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon(ENDPOINT, body);
+          } else {
+            fetch(ENDPOINT, { method: "POST", body: body, keepalive: true, mode: "cors", credentials: "omit" });
+          }
+        } catch (e) {}
+      }
+      send({
+        type: "pageview",
+        path: location.pathname + location.search,
+        referrer: document.referrer || ""
+      });
+      document.addEventListener("click", function (e) {
+        var target = e.target && e.target.closest ? e.target.closest("a[data-track-event], button[data-track-event]") : null;
+        if (!target) return;
+        send({
+          type: "event",
+          name: target.getAttribute("data-track-event"),
+          path: location.pathname + location.search,
+          referrer: target.getAttribute("href") || ""
+        });
+      }, true);
+    })();
+  </script>
+</head>
+<body>
+  <div class="bg-fallback" aria-hidden="true"></div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+  <a href="#content" class="skip-link">Skip to content</a>
+  <nav class="site-nav" aria-label="Page">
+    <div class="nav-inner">
+      <a href="../" class="nav-brand">
+        <img src="../assets/applab-logo-256.png" width="30" height="30" alt="">
+        Dirty South’s App Lab
+      </a>
+      <div class="nav-links">
+        <a href="../#how">How it works</a>
+        <a href="../#apps-section">Apps</a>
+        <a href="../developers/">Developers</a>
+        <a href="../guides/">Guides</a>
+        <a href="../#list">List your app</a>
+        <a href="../feedback/" class="nav-feedback">Feedback</a>
+      </div>
+    </div>
+  </nav>
+  <main id="content" class="legal">
+    <div class="wrap">
+
+      <p class="page-kicker">On this device only</p>
+      <h1>14-day check-in helper</h1>
+      <p>Mark the days you opened the app. The list is saved in this browser and nowhere else. It is not sent to App Lab, to Google, or to Play Console. It does not count as an opt-in, and it does not prove you tested.</p>
+      <p>Google’s rule for new personal accounts is 12 testers opted in continuously for 14 days. Opening the app each day is the habit we ask for, so the test is real. The rule itself is explained in the <a href="../guides/14-day-closed-testing/">14-day guide</a>. If the app will not install, start with <a href="../guides/troubleshooting/">troubleshooting</a>.</p>
+      <form id="checkin-setup" class="tool-form">
+        <label>App name <input id="checkin-app" type="text" autocomplete="off" placeholder="The app you are testing"></label>
+        <label>Day 1 <input id="checkin-start" type="date"></label>
+        <div class="tool-actions">
+          <button class="btn btn-primary" type="submit" data-track-event="checkin-start">Save these 14 days</button>
+          <button class="btn" type="button" id="checkin-reset">Clear this app’s marks</button>
+        </div>
+      </form>
+      <p class="progress-line" id="checkin-progress" aria-live="polite">0 of 14 days marked on this device</p>
+      <div class="day-grid" id="checkin-days"></div>
+      <p>Switch the app name to keep a separate list. Marks stay on this phone, in this browser, until you clear them or clear site data.</p>
+
+    </div>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand"><img src="../assets/applab-logo-256.png" width="24" height="24" alt="">Built by Dirty South Marketing Agency, Macon GA</div>
+        <div class="footer-nav">
+          <a href="../#apps-section">Test apps</a>
+          <a href="../developers/">Developers</a>
+          <a href="../guides/">Guides</a>
+          <a href="../check-in/" aria-current="page">14-day check-in</a>
+          <a href="../production-worksheet/">Production worksheet</a>
+          <a href="../#list">List your app</a>
+          <a href="../feedback/" class="nav-feedback">Feedback</a>
+          <a href="../terms/">Terms</a>
+          <a href="../privacy/">Privacy</a>
+        </div>
+      </div>
+      <p class="footer-meta">Support: <a href="mailto:dirtysouthmarketingagency@gmail.com">dirtysouthmarketingagency@gmail.com</a></p>
+    </div>
+  </footer>
+
+<script>
+(function () {
+  var KEY = "applab-daily-open";
+  var appInput = document.getElementById("checkin-app");
+  var startInput = document.getElementById("checkin-start");
+  var grid = document.getElementById("checkin-days");
+  var progress = document.getElementById("checkin-progress");
+  var form = document.getElementById("checkin-setup");
+
+  function loadAll() {
+    try { return JSON.parse(localStorage.getItem(KEY) || "{}"); }
+    catch (err) { return {}; }
+  }
+  function saveAll(data) {
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (err) {}
+  }
+  function todayISO() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, "0");
+    var day = String(d.getDate()).padStart(2, "0");
+    return d.getFullYear() + "-" + m + "-" + day;
+  }
+  function blank() {
+    return { start: todayISO(), days: [false, false, false, false, false, false, false, false, false, false, false, false, false, false] };
+  }
+  function entry(name) {
+    var all = loadAll();
+    var row = all[name];
+    if (!row || !Array.isArray(row.days) || row.days.length !== 14) return blank();
+    return { start: row.start || todayISO(), days: row.days.map(Boolean) };
+  }
+  function persist() {
+    var name = appInput.value.trim() || "This app";
+    var all = loadAll();
+    all[name] = { start: startInput.value || todayISO(), days: current.days.slice() };
+    all.__last = name;
+    saveAll(all);
+  }
+  function labelDate(start, index) {
+    var parts = String(start || "").split("-");
+    if (parts.length !== 3) return "";
+    var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    if (isNaN(d.getTime())) return "";
+    d.setDate(d.getDate() + index);
+    return d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  }
+  var current = blank();
+
+  function render() {
+    var marked = current.days.filter(Boolean).length;
+    progress.textContent = marked + " of 14 days marked on this device";
+    grid.textContent = "";
+    current.days.forEach(function (on, index) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "day" + (on ? " is-on" : "");
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      var num = document.createElement("span");
+      num.className = "day-num";
+      num.textContent = "Day " + (index + 1);
+      var date = document.createElement("span");
+      date.className = "day-date";
+      date.textContent = labelDate(startInput.value, index);
+      var state = document.createElement("span");
+      state.className = "day-state";
+      state.textContent = on ? "Opened" : "Not marked";
+      btn.appendChild(num);
+      btn.appendChild(date);
+      btn.appendChild(state);
+      btn.addEventListener("click", function () {
+        current.days[index] = !current.days[index];
+        persist();
+        render();
+      });
+      grid.appendChild(btn);
+    });
+  }
+
+  function show(name) {
+    current = entry(name);
+    startInput.value = current.start;
+    render();
+  }
+
+  var all = loadAll();
+  appInput.value = all.__last || "";
+  show(appInput.value.trim() || "This app");
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var name = appInput.value.trim() || "This app";
+    appInput.value = name;
+    current = entry(name);
+    current.start = startInput.value || todayISO();
+    startInput.value = current.start;
+    persist();
+    render();
+  });
+  startInput.addEventListener("change", function () {
+    current.start = startInput.value || todayISO();
+    persist();
+    render();
+  });
+  appInput.addEventListener("change", function () {
+    show(appInput.value.trim() || "This app");
+  });
+  document.getElementById("checkin-reset").addEventListener("click", function () {
+    var name = appInput.value.trim() || "This app";
+    var data = loadAll();
+    delete data[name];
+    saveAll(data);
+    current = blank();
+    startInput.value = current.start;
+    persist();
+    render();
+  });
+})();
+</script>
+
+</body>
+</html>

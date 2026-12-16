@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <title>Applying for production access — Dirty South’s App Lab</title>
+  <meta name="description" content="How to apply for Google Play production access after closed testing, and what the three question sections are trying to learn.">
+  <link rel="canonical" href="https://apps.dirtysouthagency.com/guides/production-access/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Dirty South’s App Lab">
+  <meta property="og:title" content="Applying for production access — Dirty South’s App Lab">
+  <meta property="og:description" content="How to apply for Google Play production access after closed testing, and what the three question sections are trying to learn.">
+  <meta property="og:url" content="https://apps.dirtysouthagency.com/guides/production-access/">
+  <meta property="og:image" content="https://apps.dirtysouthagency.com/assets/applab-logo.png">
+  <meta property="og:image:alt" content="Dirty South’s App Lab logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Applying for production access — Dirty South’s App Lab">
+  <meta name="twitter:description" content="How to apply for Google Play production access after closed testing, and what the three question sections are trying to learn.">
+  <meta name="twitter:image" content="https://apps.dirtysouthagency.com/assets/applab-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/legal.css">
+  <script src="../../assets/ref.js"></script>
+  <script>
+    (function () {
+      var ENDPOINT = "https://applab-analytics.dreke20.workers.dev/event";
+      function send(payload) {
+        try {
+          var body = JSON.stringify(payload);
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon(ENDPOINT, body);
+          } else {
+            fetch(ENDPOINT, { method: "POST", body: body, keepalive: true, mode: "cors", credentials: "omit" });
+          }
+        } catch (e) {}
+      }
+      send({
+        type: "pageview",
+        path: location.pathname + location.search,
+        referrer: document.referrer || ""
+      });
+      document.addEventListener("click", function (e) {
+        var target = e.target && e.target.closest ? e.target.closest("a[data-track-event], button[data-track-event]") : null;
+        if (!target) return;
+        send({
+          type: "event",
+          name: target.getAttribute("data-track-event"),
+          path: location.pathname + location.search,
+          referrer: target.getAttribute("href") || ""
+        });
+      }, true);
+    })();
+  </script>
+</head>
+<body>
+  <div class="bg-fallback" aria-hidden="true"></div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+  <a href="#content" class="skip-link">Skip to content</a>
+  <nav class="site-nav" aria-label="Page">
+    <div class="nav-inner">
+      <a href="../../" class="nav-brand">
+        <img src="../../assets/applab-logo-256.png" width="30" height="30" alt="">
+        Dirty South’s App Lab
+      </a>
+      <div class="nav-links">
+        <a href="../../#how">How it works</a>
+        <a href="../../#apps-section">Apps</a>
+        <a href="../../developers/">Developers</a>
+        <a href="../../guides/" aria-current="page">Guides</a>
+        <a href="../../#list">List your app</a>
+        <a href="../../feedback/" class="nav-feedback">Feedback</a>
+      </div>
+    </div>
+  </nav>
+  <main id="content" class="legal">
+    <div class="wrap">
+
+      <p class="page-kicker">Guide</p>
+      <h1>Applying for production access</h1>
+      <p>After the closed test meets Google’s criteria, you apply. You do not flip a switch that publishes the app. Google reviews the application. This page does not promise an approval.</p>
+
+      <h2>Where the button is</h2>
+      <p>Google’s instructions are: open the Dashboard in Play Console, then click Apply for production. The form has three sections, using these labels:</p>
+      <ul class="steps-list">
+        <li>About your closed test</li>
+        <li>About your app/game</li>
+        <li>About your production readiness</li>
+      </ul>
+      <p>If you click Discard, or leave without clicking Next, Google says the changes are not saved. On the last section, leaving without clicking Apply also drops the changes.</p>
+
+      <h2>What they are trying to learn</h2>
+      <p>The words below are ours, so you can prepare. Play Console will show its own fields. A private draft you can copy is on the <a href="../../production-worksheet/" data-track-event="worksheet-open">production-access worksheet</a>. It stays in this browser and is not sent to Google.</p>
+      <h3>About the closed test</h3>
+      <p>They ask you to pick how easy it was to find testers. They ask whether testers used the features, and whether that use looked like the way you expect real users to behave, including any differences. They ask you to summarize the feedback and how you collected it. Google’s testing article says you should keep a record, because this summary is required.</p>
+      <h3>About the app or game</h3>
+      <p>They ask who it is for, specifically. For an app, they ask how it is useful. For a game, they ask what is distinct about it. They ask for an estimated install range in the first year. Google says these answers are not shown on the public store listing and do not change your access to Play Console features.</p>
+      <h3>About being ready</h3>
+      <p>They ask what you changed because of the test, and how you decided the app was ready to apply.</p>
+
+      <h2>After you submit</h2>
+      <p>Google reviews the submission and emails the account owner. The help page says the review usually takes seven days or less, and can take longer. If you are approved, you can open Production (Test and release &gt; Production) and Open testing. If more testing is required, the reasons they name include fewer than 12 opted-in testers or not enough engagement.</p>
+      <p>Policy is your job before you apply. Google says the production review is not a debugging service. Broken flows, a missing login for reviewers, or a store listing that does not match the app are reasons apps get rejected. If the app needs a login, the help page says to put working test credentials in Play Console.</p>
+      <p>The closed-test rule is what lets you apply. It is not an approval. Read the source before you click Apply.</p>
+
+      <h2>Source</h2>
+      <ul class="source-list">
+        <li><a href="https://support.google.com/googleplay/android-developer/answer/14151465" target="_blank" rel="noopener noreferrer">App testing requirements for new personal developer accounts</a> — the “Apply for production access” section</li>
+      </ul>
+      <p><a href="../">All guides</a></p>
+
+    </div>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand"><img src="../../assets/applab-logo-256.png" width="24" height="24" alt="">Built by Dirty South Marketing Agency, Macon GA</div>
+        <div class="footer-nav">
+          <a href="../../#apps-section">Test apps</a>
+          <a href="../../developers/">Developers</a>
+          <a href="../../guides/" aria-current="page">Guides</a>
+          <a href="../../check-in/">14-day check-in</a>
+          <a href="../../production-worksheet/">Production worksheet</a>
+          <a href="../../#list">List your app</a>
+          <a href="../../feedback/" class="nav-feedback">Feedback</a>
+          <a href="../../terms/">Terms</a>
+          <a href="../../privacy/">Privacy</a>
+        </div>
+      </div>
+      <p class="footer-meta">Support: <a href="mailto:dirtysouthmarketingagency@gmail.com">dirtysouthmarketingagency@gmail.com</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

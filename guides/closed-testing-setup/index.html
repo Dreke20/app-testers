@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <title>Play Console closed testing setup — Dirty South’s App Lab</title>
+  <meta name="description" content="Set up a Google Play closed test: the track, email lists or a Google Group, countries, the release, and the opt-in link.">
+  <link rel="canonical" href="https://apps.dirtysouthagency.com/guides/closed-testing-setup/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Dirty South’s App Lab">
+  <meta property="og:title" content="Play Console closed testing setup — Dirty South’s App Lab">
+  <meta property="og:description" content="Set up a Google Play closed test: the track, email lists or a Google Group, countries, the release, and the opt-in link.">
+  <meta property="og:url" content="https://apps.dirtysouthagency.com/guides/closed-testing-setup/">
+  <meta property="og:image" content="https://apps.dirtysouthagency.com/assets/applab-logo.png">
+  <meta property="og:image:alt" content="Dirty South’s App Lab logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Play Console closed testing setup — Dirty South’s App Lab">
+  <meta name="twitter:description" content="Set up a Google Play closed test: the track, email lists or a Google Group, countries, the release, and the opt-in link.">
+  <meta name="twitter:image" content="https://apps.dirtysouthagency.com/assets/applab-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/legal.css">
+  <script src="../../assets/ref.js"></script>
+  <script>
+    (function () {
+      var ENDPOINT = "https://applab-analytics.dreke20.workers.dev/event";
+      function send(payload) {
+        try {
+          var body = JSON.stringify(payload);
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon(ENDPOINT, body);
+          } else {
+            fetch(ENDPOINT, { method: "POST", body: body, keepalive: true, mode: "cors", credentials: "omit" });
+          }
+        } catch (e) {}
+      }
+      send({
+        type: "pageview",
+        path: location.pathname + location.search,
+        referrer: document.referrer || ""
+      });
+      document.addEventListener("click", function (e) {
+        var target = e.target && e.target.closest ? e.target.closest("a[data-track-event], button[data-track-event]") : null;
+        if (!target) return;
+        send({
+          type: "event",
+          name: target.getAttribute("data-track-event"),
+          path: location.pathname + location.search,
+          referrer: target.getAttribute("href") || ""
+        });
+      }, true);
+    })();
+  </script>
+</head>
+<body>
+  <div class="bg-fallback" aria-hidden="true"></div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+  <a href="#content" class="skip-link">Skip to content</a>
+  <nav class="site-nav" aria-label="Page">
+    <div class="nav-inner">
+      <a href="../../" class="nav-brand">
+        <img src="../../assets/applab-logo-256.png" width="30" height="30" alt="">
+        Dirty South’s App Lab
+      </a>
+      <div class="nav-links">
+        <a href="../../#how">How it works</a>
+        <a href="../../#apps-section">Apps</a>
+        <a href="../../developers/">Developers</a>
+        <a href="../../guides/" aria-current="page">Guides</a>
+        <a href="../../#list">List your app</a>
+        <a href="../../feedback/" class="nav-feedback">Feedback</a>
+      </div>
+    </div>
+  </nav>
+  <main id="content" class="legal">
+    <div class="wrap">
+
+      <p class="page-kicker">Guide</p>
+      <h1>Play Console closed testing setup</h1>
+      <p>Menu names can move when Google updates Play Console. The path below is the one in <a href="https://support.google.com/googleplay/android-developer/answer/9845334" target="_blank" rel="noopener noreferrer">Set up an open, closed, or internal test</a> as this page was written. If a label does not match, search Play Console Help for that article rather than forcing a click.</p>
+
+      <h2>1. Open the closed testing track</h2>
+      <p>Sign in to Play Console, select the app, and go to Closed testing (Test and release &gt; Testing &gt; Closed testing). Click Manage track. A closed track is already there for the first test. You can create more tracks, but extra tracks do not support country targeting. Use the main closed track if testers live in more than one country.</p>
+      <p>You can start a closed test after app setup is complete. Internal testing can start earlier and is optional. It does not satisfy the 12-tester production rule.</p>
+
+      <h2>2. Choose who may join</h2>
+      <p>On the Testers tab, pick one of these:</p>
+      <ul class="steps-list">
+        <li><strong>Email lists.</strong> Create a list, name it, and add addresses separated by commas, or upload a CSV with one address per line and no commas. Google says a CSV upload replaces the addresses already on that list, and that Play Console does not accept CSV files saved as UTF-8 with BOM. You can keep up to 200 lists on the developer account, up to 50 lists on one track, and up to 2,000 addresses on a list.</li>
+        <li><strong>Google Groups.</strong> Enter the group address, such as yourgroupname@googlegroups.com, or a Google Workspace group on the developer account’s domain. Only members of that group can join. Google does not put a size cap on the group. Members have to join the group before they opt in.</li>
+      </ul>
+      <p>Select the lists or save the group, add a feedback URL or email (it shows on the opt-in page), copy the shareable link, and click Save changes. Play Console does not email the link for you. You send it.</p>
+
+      <h2>3. Countries and regions</h2>
+      <p>Availability follows the country on the tester’s Google Play account, not the country the phone is physically in. Google explains that under <a href="https://support.google.com/googleplay/android-developer/answer/7550024" target="_blank" rel="noopener noreferrer">Distribute app releases to specific countries</a>. For a closed test: Closed testing, Manage track, Countries / regions. Testing tracks sync with production until you unsync them and edit the list. If a tester’s Play account is registered somewhere you did not include, they cannot install.</p>
+
+      <h2>4. Roll out a release</h2>
+      <p>Google’s setup article calls the next step “Create a release”: prepare the release on that track and roll it out. The opt-in link is shown only when the app status is Published. Draft and Pending publication do not show it. The first time you publish an open, closed, or internal test, Google says the link can take several hours. Later changes can take several hours as well.</p>
+
+      <h2>5. Have one tester try it, including you</h2>
+      <p>Join the Google Group or be on the email list with the same account you use in the Play Store. Open the opt-in link in a browser signed into that account. Opt in. Then open the Play Store link. Closed-test apps are not returned in Play search before you have a production release, so the store link has to be shared.</p>
+      <p>If that fails, use <a href="../troubleshooting/">troubleshooting</a> before you send the link to anyone else.</p>
+
+      <h2>6. Tell testers what to do for 14 days</h2>
+      <p>Ask them to stay opted in, keep the app installed, and actually use it. The <a href="../14-day-closed-testing/">14-day rule</a> explains what Google counts. If you want the app listed on App Lab, apply on the <a href="../../developers/">developers page</a>. Listing is free and reviewed by hand.</p>
+
+      <h2>Sources</h2>
+      <ul class="source-list">
+        <li><a href="https://support.google.com/googleplay/android-developer/answer/9845334" target="_blank" rel="noopener noreferrer">Set up an open, closed, or internal test</a></li>
+        <li><a href="https://support.google.com/googleplay/android-developer/answer/7550024" target="_blank" rel="noopener noreferrer">Distribute app releases to specific countries</a></li>
+        <li><a href="https://support.google.com/googleplay/android-developer/answer/14151465" target="_blank" rel="noopener noreferrer">App testing requirements for new personal developer accounts</a></li>
+      </ul>
+      <p><a href="../">All guides</a></p>
+
+    </div>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand"><img src="../../assets/applab-logo-256.png" width="24" height="24" alt="">Built by Dirty South Marketing Agency, Macon GA</div>
+        <div class="footer-nav">
+          <a href="../../#apps-section">Test apps</a>
+          <a href="../../developers/">Developers</a>
+          <a href="../../guides/" aria-current="page">Guides</a>
+          <a href="../../check-in/">14-day check-in</a>
+          <a href="../../production-worksheet/">Production worksheet</a>
+          <a href="../../#list">List your app</a>
+          <a href="../../feedback/" class="nav-feedback">Feedback</a>
+          <a href="../../terms/">Terms</a>
+          <a href="../../privacy/">Privacy</a>
+        </div>
+      </div>
+      <p class="footer-meta">Support: <a href="mailto:dirtysouthmarketingagency@gmail.com">dirtysouthmarketingagency@gmail.com</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

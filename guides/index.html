@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <title>Guides — Dirty South’s App Lab</title>
+  <meta name="description" content="Original guides for Google Play’s 12-tester, 14-day closed test: finding testers, the rule, production access, Play Console setup, and install errors.">
+  <link rel="canonical" href="https://apps.dirtysouthagency.com/guides/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Dirty South’s App Lab">
+  <meta property="og:title" content="Guides — Dirty South’s App Lab">
+  <meta property="og:description" content="Original guides for Google Play’s 12-tester, 14-day closed test: finding testers, the rule, production access, Play Console setup, and install errors.">
+  <meta property="og:url" content="https://apps.dirtysouthagency.com/guides/">
+  <meta property="og:image" content="https://apps.dirtysouthagency.com/assets/applab-logo.png">
+  <meta property="og:image:alt" content="Dirty South’s App Lab logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Guides — Dirty South’s App Lab">
+  <meta name="twitter:description" content="Original guides for Google Play’s 12-tester, 14-day closed test: finding testers, the rule, production access, Play Console setup, and install errors.">
+  <meta name="twitter:image" content="https://apps.dirtysouthagency.com/assets/applab-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/legal.css">
+  <script src="../assets/ref.js"></script>
+  <script>
+    (function () {
+      var ENDPOINT = "https://applab-analytics.dreke20.workers.dev/event";
+      function send(payload) {
+        try {
+          var body = JSON.stringify(payload);
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon(ENDPOINT, body);
+          } else {
+            fetch(ENDPOINT, { method: "POST", body: body, keepalive: true, mode: "cors", credentials: "omit" });
+          }
+        } catch (e) {}
+      }
+      send({
+        type: "pageview",
+        path: location.pathname + location.search,
+        referrer: document.referrer || ""
+      });
+      document.addEventListener("click", function (e) {
+        var target = e.target && e.target.closest ? e.target.closest("a[data-track-event], button[data-track-event]") : null;
+        if (!target) return;
+        send({
+          type: "event",
+          name: target.getAttribute("data-track-event"),
+          path: location.pathname + location.search,
+          referrer: target.getAttribute("href") || ""
+        });
+      }, true);
+    })();
+  </script>
+</head>
+<body>
+  <div class="bg-fallback" aria-hidden="true"></div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+  <a href="#content" class="skip-link">Skip to content</a>
+  <nav class="site-nav" aria-label="Page">
+    <div class="nav-inner">
+      <a href="../" class="nav-brand">
+        <img src="../assets/applab-logo-256.png" width="30" height="30" alt="">
+        Dirty South’s App Lab
+      </a>
+      <div class="nav-links">
+        <a href="../#how">How it works</a>
+        <a href="../#apps-section">Apps</a>
+        <a href="../developers/">Developers</a>
+        <a href="../guides/" aria-current="page">Guides</a>
+        <a href="../#list">List your app</a>
+        <a href="../feedback/" class="nav-feedback">Feedback</a>
+      </div>
+    </div>
+  </nav>
+  <main id="content" class="legal">
+    <div class="wrap">
+
+      <p class="page-kicker">Guides</p>
+      <h1>Closed testing, without the folklore</h1>
+      <p>These notes are for developers who need 12 testers, and for testers trying to install an app. The facts are checked against Google’s Play Console Help. The sentences are ours. Nothing here is a promise that Google will approve an app.</p>
+      <ul class="guide-list">
+        <li><a href="get-12-testers/" data-track-event="guide-get-12-testers"><h2>How to get 12 testers</h2><p>Inviting people is not the same as 12 opted-in testers.</p></a></li>
+        <li><a href="14-day-closed-testing/" data-track-event="guide-14-day"><h2>The 14-day closed testing rule</h2><p>Continuous opt-in, who it applies to, and what a daily open is for.</p></a></li>
+        <li><a href="production-access/" data-track-event="guide-production-access"><h2>Applying for production access</h2><p>The Dashboard button, the three question sections, and the review.</p></a></li>
+        <li><a href="closed-testing-setup/" data-track-event="guide-closed-setup"><h2>Play Console closed testing setup</h2><p>How to add testers and share the opt-in link.</p></a></li>
+        <li><a href="troubleshooting/" data-track-event="guide-troubleshooting"><h2>Play Console troubleshooting</h2><p>“App not found,” “item not available,” the wrong account, and country targeting.</p></a></li>
+      </ul>
+      <p>Tools that stay on your device: the <a href="../check-in/" data-track-event="checkin-helper">14-day check-in helper</a> and the <a href="../production-worksheet/" data-track-event="worksheet-open">production-access worksheet</a>.</p>
+      <p>If you want your app on this site, <a href="../developers/" data-track-event="developers-page">listing is free</a>.</p>
+
+    </div>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand"><img src="../assets/applab-logo-256.png" width="24" height="24" alt="">Built by Dirty South Marketing Agency, Macon GA</div>
+        <div class="footer-nav">
+          <a href="../#apps-section">Test apps</a>
+          <a href="../developers/">Developers</a>
+          <a href="../guides/" aria-current="page">Guides</a>
+          <a href="../check-in/">14-day check-in</a>
+          <a href="../production-worksheet/">Production worksheet</a>
+          <a href="../#list">List your app</a>
+          <a href="../feedback/" class="nav-feedback">Feedback</a>
+          <a href="../terms/">Terms</a>
+          <a href="../privacy/">Privacy</a>
+        </div>
+      </div>
+      <p class="footer-meta">Support: <a href="mailto:dirtysouthmarketingagency@gmail.com">dirtysouthmarketingagency@gmail.com</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

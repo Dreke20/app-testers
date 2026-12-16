@@ -8,19 +8,19 @@
   <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <title>Terms of use — Dirty South’s App Lab</title>
-  <meta name="description" content="Terms for Dirty South’s App Lab. Testers join free. Listings are a one-time $29 after we confirm, and founding spots are free. This page is a template, not legal advice.">
+  <meta name="description" content="Terms for Dirty South’s App Lab. Testing is free. Listing an Android app is free. We do not guarantee a tester count or Google’s approval.">
   <link rel="canonical" href="https://apps.dirtysouthagency.com/terms/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="Dirty South’s App Lab">
   <meta property="og:title" content="Terms of use — Dirty South’s App Lab">
-  <meta property="og:description" content="Terms for Dirty South’s App Lab. Testers join free. Listings are a one-time $29 after we confirm, and founding spots are free. This page is a template, not legal advice.">
+  <meta property="og:description" content="Terms for Dirty South’s App Lab. Testing is free. Listing an Android app is free. We do not guarantee a tester count or Google’s approval.">
   <meta property="og:url" content="https://apps.dirtysouthagency.com/terms/">
   <meta property="og:image" content="https://apps.dirtysouthagency.com/assets/applab-logo.png">
   <meta property="og:image:alt" content="Dirty South’s App Lab logo">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Terms of use — Dirty South’s App Lab">
-  <meta name="twitter:description" content="Terms for Dirty South’s App Lab. Testers join free. Listings are a one-time $29 after we confirm, and founding spots are free. This page is a template, not legal advice.">
+  <meta name="twitter:description" content="Terms for Dirty South’s App Lab. Testing is free. Listing an Android app is free. We do not guarantee a tester count or Google’s approval.">
   <meta name="twitter:image" content="https://apps.dirtysouthagency.com/assets/applab-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,7 +45,7 @@
         referrer: document.referrer || ""
       });
       document.addEventListener("click", function (e) {
-        var target = e.target && e.target.closest ? e.target.closest("a[data-track-event]") : null;
+        var target = e.target && e.target.closest ? e.target.closest("a[data-track-event], button[data-track-event]") : null;
         if (!target) return;
         send({
           type: "event",
@@ -71,8 +71,10 @@
       <div class="nav-links">
         <a href="../#how">How it works</a>
         <a href="../#apps-section">Apps</a>
-        <a href="../#faq">FAQ</a>
+        <a href="../developers/">Developers</a>
+        <a href="../guides/">Guides</a>
         <a href="../#list">List your app</a>
+        <a href="../#faq">FAQ</a>
         <a href="../#build">Build an app</a>
         <a class="social-link" href="https://www.facebook.com/profile.php?id=61596920212174" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>Facebook</a>
         <a class="nav-feedback" href="../feedback/">Send feedback</a>
@@ -82,7 +84,7 @@
 
   <main id="content" class="legal">
     <div class="wrap">
-      <p class="legal-notice">Template, not legal advice. Last updated Nov 26, 2026.</p>
+      <p class="page-kicker">Last updated December 16, 2026</p>
       <h1>Terms of use</h1>
       <p>Dirty South’s App Lab is run by Dirty South Marketing Agency in Macon, Georgia. These terms cover this website, <a href="https://apps.dirtysouthagency.com/">apps.dirtysouthagency.com</a>, and the App Lab listing offer.</p>
 
@@ -91,11 +93,12 @@
       <p>We do not guarantee a tester count or Google Play approval. We never pay for installs, ratings, or Play Store reviews.</p>
 
       <h2>Listing an app</h2>
-      <p>If you want to list an app on App Lab, send a listing request first so we can confirm it is a fit. Founding spots are free (the first 20 apps). After that, the App Lab Listing is a one-time $29 fee, paid on Whop after we confirm the listing.</p>
-      <p>A listing does not guarantee a tester count or Google’s approval. We never pay for installs or reviews.</p>
+      <p>If you want to list an app on App Lab, send a listing request first so we can confirm it is a fit. Listing is free. There is no per-app fee. We approve listings by hand, and we can decline a request.</p>
+      <p>A listing does not guarantee a tester count or Google’s approval. We never pay for installs, ratings, or reviews, and we do not arrange trades of ratings or reviews.</p>
+      <p>A points system may be added later. Developers would earn points by testing other developers’ apps and spend points to get their own app tested. That system is not available yet. Joining the waitlist does not create a balance and does not list an app.</p>
 
-      <h2>Refunds</h2>
-      <p>The $29 App Lab Listing fee is non-refundable, and all sales are final. Questions can go to <a href="mailto:dirtysouthmarketingagency@gmail.com">dirtysouthmarketingagency@gmail.com</a>.</p>
+      <h2>Fees</h2>
+      <p>There is no fee to test an app or to list one. If you later hire Dirty South Marketing Agency to build or maintain an app, that work is priced in a written quote. The quote, not this page, covers payment and any refund for that work. Questions can go to <a href="mailto:dirtysouthmarketingagency@gmail.com">dirtysouthmarketingagency@gmail.com</a>.</p>
 
       <h2>Requesting a custom app</h2>
       <p>The “Request an app” form is a request for a consult, not a paid project. Submitting it does not start billed work. A written quote comes later if we take the work on.</p>
@@ -114,10 +117,14 @@
         <div class="footer-brand"><img src="../assets/applab-logo-256.png" width="24" height="24" alt="">Built by Dirty South Marketing Agency, Macon GA</div>
         <div class="footer-nav">
           <a href="../#apps-section">Test apps</a>
+          <a href="../developers/">Developers</a>
+          <a href="../guides/">Guides</a>
+          <a href="../check-in/">14-day check-in</a>
+          <a href="../production-worksheet/">Production worksheet</a>
           <a href="../#list">List your app</a>
           <a href="../#build">Build an app</a>
           <a href="../#faq">FAQ</a>
-          <a href="../feedback/">Feedback</a>
+          <a href="../feedback/" class="nav-feedback">Feedback</a>
           <a href="../terms/" aria-current="page">Terms</a>
           <a href="../privacy/">Privacy</a>
           <nav class="social-links footer-social" aria-label="Social media">
@@ -137,5 +144,6 @@
         </p></div>
     </div>
   </footer>
+  <script src="../assets/ref.js"></script>
 </body>
 </html>

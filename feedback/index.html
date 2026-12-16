@@ -45,7 +45,7 @@
         referrer: document.referrer || ""
       });
       document.addEventListener("click", function (e) {
-        var target = e.target && e.target.closest ? e.target.closest("a[data-track-event]") : null;
+        var target = e.target && e.target.closest ? e.target.closest("a[data-track-event], button[data-track-event]") : null;
         if (!target) return;
         send({
           type: "event",
@@ -71,8 +71,10 @@
       <div class="nav-links">
         <a href="../#how">How it works</a>
         <a href="../#apps-section">Apps</a>
-        <a href="../#faq">FAQ</a>
+        <a href="../developers/">Developers</a>
+        <a href="../guides/">Guides</a>
         <a href="../#list">List your app</a>
+        <a href="../#faq">FAQ</a>
         <a href="../#build">Build an app</a>
         <a class="social-link" href="https://www.facebook.com/profile.php?id=61596920212174" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>Facebook</a>
         <a class="nav-feedback" href="./" aria-current="page">Send feedback</a>
@@ -117,10 +119,14 @@
         <div class="footer-brand"><img src="../assets/applab-logo-256.png" width="24" height="24" alt="">Built by Dirty South Marketing Agency, Macon GA</div>
         <div class="footer-nav">
           <a href="../#apps-section">Test apps</a>
+          <a href="../developers/">Developers</a>
+          <a href="../guides/">Guides</a>
+          <a href="../check-in/">14-day check-in</a>
+          <a href="../production-worksheet/">Production worksheet</a>
           <a href="../#list">List your app</a>
           <a href="../#build">Build an app</a>
           <a href="../#faq">FAQ</a>
-          <a href="./" aria-current="page">Feedback</a>
+          <a href="./" aria-current="page" class="nav-feedback">Feedback</a>
           <a href="../terms/">Terms</a>
           <a href="../privacy/">Privacy</a>
           <nav class="social-links footer-social" aria-label="Social media">
@@ -196,5 +202,6 @@
       }
     })();
   </script>
+  <script src="../assets/ref.js"></script>
 </body>
 </html>
