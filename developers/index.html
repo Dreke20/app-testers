@@ -72,6 +72,7 @@
         <a href="../#how">How it works</a>
         <a href="../#apps-section">Apps</a>
         <a href="../developers/" aria-current="page">Developers</a>
+        <a href="../groups/" data-track-event="nav-groups">Groups</a>
         <a href="../guides/">Guides</a>
         <a href="../#list">List your app</a>
         <a href="../feedback/" class="nav-feedback">Feedback</a>
@@ -86,20 +87,9 @@
       <p>Dirty South’s App Lab can put your Android app on the same board we use for our own Google Play closed tests. Listing is free. There is no per-app charge and no cap on how many apps can ask.</p>
       <p>We do not guarantee a tester count. We do not guarantee that Google will approve production access. Google reviews that application itself.</p>
 
-      <p class="badge-soon">Coming soon</p>
-      <h2>Points, later</h2>
-      <p>A points system is coming. The plan is straightforward: you earn points by testing other developers’ apps, and you spend points when you want testers on your own app. It is not running. There is no balance to look up, nothing to buy, and no points to earn today.</p>
-      <p>Join the waitlist if you want an email when it opens. The waitlist uses the same form inbox as the rest of this site. It does not list your app.</p>
-      <form id="points-form" class="tool-form" novalidate>
-        <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-        <label>Your name <input name="pointsName" type="text" autocomplete="name" required placeholder="Your name"></label>
-        <label>Email <input name="email" type="email" autocomplete="email" required placeholder="Where we can write"></label>
-        <label>App name, if you have one <input name="appName" type="text" placeholder="Optional"></label>
-        <div class="tool-actions">
-          <button class="btn btn-primary" type="submit" data-track-event="points-waitlist">Join the points waitlist</button>
-        </div>
-        <p class="form-status" id="points-status" role="status"></p>
-      </form>
+      <h2>App Lab Groups</h2>
+      <p>Groups is the test-for-test queue. You earn points by testing other developers’ apps, and you spend points to put your own app in a group of 13 to 15. Points have no cash value. They are never for a Play rating or review. A Ko-fi tip does not add points.</p>
+      <p><a href="../groups/" data-track-event="groups-from-developers">Open App Lab Groups</a>. Listing on the App Lab board above is still a separate, free request.</p>
 
       <h2>How a test-for-test swap works</h2>
       <p>Today, a listing is a request a person reads. It is not an automatic group and it is not a promise that twelve people will show up.</p>
@@ -146,6 +136,7 @@
       <div class="footer-top">
         <div class="footer-brand"><img src="../assets/applab-logo-256.png" width="24" height="24" alt="">Built by Dirty South Marketing Agency, Macon GA</div>
         <div class="footer-nav">
+          <a href="../groups/" data-track-event="footer-groups">Groups</a>
           <a href="../#apps-section">Test apps</a>
           <a href="../developers/" aria-current="page">Developers</a>
           <a href="../guides/">Guides</a>
@@ -157,7 +148,7 @@
           <a href="../privacy/">Privacy</a>
         </div>
       </div>
-      <p class="footer-meta">Support: <a href="mailto:dirtysouthmarketingagency@gmail.com">dirtysouthmarketingagency@gmail.com</a></p>
+      <p class="footer-meta">Support: <a href="mailto:dirtysouthmarketingagency@gmail.com">dirtysouthmarketingagency@gmail.com</a> · <a href="https://ko-fi.com/PLACEHOLDER" target="_blank" rel="noopener noreferrer" data-track-event="kofi-support">Support App Lab on Ko-fi</a> <span class="kofi-note">(optional, gives no points)</span></p>
     </div>
   </footer>
 
@@ -207,35 +198,6 @@
     });
   }
   var ref = window.applabRef || "";
-  var points = document.getElementById("points-form");
-  if (points) {
-    points.addEventListener("submit", function (event) {
-      event.preventDefault();
-      var button = points.querySelector("button[type='submit']");
-      var name = points.pointsName.value.trim();
-      var email = points.email.value.trim();
-      var app = points.appName.value.trim();
-      if (points.website.value.trim()) {
-        status("points-status", "You’re on the waitlist. We’ll email you when points open.", "ok");
-        points.reset();
-        return;
-      }
-      if (!name) { status("points-status", "Please add your name.", "err"); points.pointsName.focus(); return; }
-      if (!validEmail(email)) { status("points-status", "Please add a valid email.", "err"); points.email.focus(); return; }
-      post({
-        app: app || "Points waitlist",
-        type: "Points waitlist",
-        device: "",
-        appVersion: "",
-        description: "POINTS WAITLIST\nName: " + name + "\nApp: " + (app || "(none yet)") + "\nReferral: " + (ref || "(none)") + "\n\nComing soon. This is not a listing and there are no points yet.",
-        email: email,
-        website: "",
-        name: name,
-        ref: ref
-      }, "points-status", "You’re on the waitlist. We’ll email you when points open.", "We couldn’t reach the form inbox, so your email app should open with the waitlist note instead.", button);
-      points.reset();
-    });
-  }
   var listing = document.getElementById("listing-form");
   if (listing) {
     listing.addEventListener("submit", function (event) {

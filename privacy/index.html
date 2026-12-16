@@ -72,6 +72,7 @@
         <a href="../#how">How it works</a>
         <a href="../#apps-section">Apps</a>
         <a href="../developers/">Developers</a>
+        <a href="../groups/" data-track-event="nav-groups">Groups</a>
         <a href="../guides/">Guides</a>
         <a href="../#list">List your app</a>
         <a href="../#faq">FAQ</a>
@@ -87,19 +88,19 @@
       <p class="page-kicker">Last updated December 16, 2026</p>
       <h1>Privacy</h1>
       <p>This page covers the App Lab website at <a href="https://apps.dirtysouthagency.com/">apps.dirtysouthagency.com</a>, run by Dirty South Marketing Agency in Macon, Georgia. It does not cover the Android apps themselves. Each app has its own privacy policy, linked on its card and in the footer.</p>
-      <p>We don’t collect anything from you unless you send a form or check in as a tester. We don’t sell this information. Testers must be 18 or older.</p>
+      <p>We don’t collect anything from you unless you send a form, check in as a tester, or create an App Lab Groups account. We don’t sell this information. Testers must be 18 or older.</p>
 
       <h2>What this site collects</h2>
       <p><strong>Feedback form.</strong> Which app, the type (Bug, Idea, or Other), a description of what happened, and optionally your email, device / Android version, and app version.</p>
       <p><strong>I’ve joined &amp; opted in (check-in).</strong> The Google account email you used to join the tester group, the app you checked in for, optionally a first name for the thank-you wall, and a referral code if the page address included one. Your email is stored privately and is never shown on this page. If you give a first name, it may appear on the public thank-you wall.</p>
       <p><strong>Listing request form.</strong> Your name, email, app name, and optionally a Play Store link or package name, how many testers you have now, a message, and a referral code if the page address included one.</p>
-      <p><strong>Points waitlist.</strong> Your name, email, and optionally an app name, plus a referral code if one was on the page address. Joining the waitlist does not create a points balance. The points system is not running yet.</p>
+      <p><strong>App Lab Groups account.</strong> If you sign in at <a href="../groups/">/groups/</a>, we store the Google account Supabase Auth gives us (name and email), a display name you choose, the Google account email you use on the Play Store, whether you confirmed you are 18 or older, the apps you list, group membership, daily check-ins, feedback, quick-test reports, invite links, and a points ledger. A check-in from the website is self-reported. The Android app, when it is available, can also send, for an app assigned to you, whether it is installed and how many seconds it was in the foreground that day. It does not send your list of other apps. Developers of an app you test can see your display name, Play Store email, and check-ins for that app, because they need the email to manage the closed test.</p>
       <p><strong>Build request form.</strong> Your name, email, business or app name, app idea, platform, budget range, timeline, and optionally a management package and notes.</p>
       <p><strong>On this device only.</strong> The how-to-join checklist, the 14-day check-in helper, and the production-access worksheet are saved in this browser’s local storage. They are not sent to us. After a check-in, the site also stores the Google account email you typed in local storage on this device so the card can remember you checked in. The 18+ box is only used on the page to unlock the sign-up buttons. It is not sent to us.</p>
 
       <h2>Where it’s stored</h2>
-      <p>Form and check-in submissions are sent to a Google Apps Script web app and stored in Google Sheets. If that script can’t be reached, the site may open an email to <a href="mailto:dirtysouthmarketingagency@gmail.com">dirtysouthmarketingagency@gmail.com</a> with the same details.</p>
-      <p>If you open the site with a <code>?ref=</code> code, that code is kept for the browser session and added to the Join and Become a tester links, and to the check-in, listing, and waitlist submissions. It is a label. It is not a payment.</p>
+      <p>Groups data is stored in a Supabase project (database and Google sign-in). Form and check-in submissions on the rest of this website are sent to a Google Apps Script web app and stored in Google Sheets. If that script can’t be reached, the site may open an email to <a href="mailto:dirtysouthmarketingagency@gmail.com">dirtysouthmarketingagency@gmail.com</a> with the same details.</p>
+      <p>If you open the site with a <code>?ref=</code> code, that code is kept for the browser session and added to links on this site. On Groups it is an invite code. It is not a payment. An invite bonus is points, paid only after the invited person finishes a group, and points have no cash value.</p>
 
       <h2>Third parties</h2>
       <p>This site loads or links to:</p>
@@ -107,7 +108,10 @@
         <li>Google Fonts, for the typefaces on the pages.</li>
         <li>Google Apps Script, to receive forms and check-ins and to load the public tester counts and thank-you names.</li>
         <li>Cloudflare Workers, to count anonymous page views and button clicks.</li>
-        <li>jsDelivr, which serves the three.js library used for the homepage background animation.</li>
+        <li>jsDelivr, which serves the three.js library used for the homepage background animation, and the Supabase client library used on the Groups pages.</li>
+        <li>Supabase, for Groups accounts, the database, and Google sign-in.</li>
+        <li>Google Gemini, only when a developer asks for a draft of production-access answers. We send check-in counts, feedback text, and the change log after removing email addresses. We do not send names or account emails. Google’s free Gemini tier may use that text to improve Google’s products. You edit the draft before you use it.</li>
+        <li>Ko-fi, if you choose the optional support link. Payment happens on Ko-fi, not on this site, and it does not give points.</li>
         <li>Links you can choose to follow: the App Lab tester Google Group, Google Play opt-in and store pages, Facebook, Instagram, LinkedIn, the app feature overviews, and each app’s own privacy policy.</li>
       </ul>
       <p>This site uses a free Cloudflare Worker we run to count page views and clicks on tracked buttons, including Join group, Become a tester, and Install. It stores the page path, the button name, the time, and your country. It does not store your name, email, or IP address, and it does not use advertising cookies. A browser tracking blocker can prevent this. If you use Google Group or Google Play, those services have their own privacy policies.</p>
@@ -116,7 +120,7 @@
       <p>We keep form and check-in records until you ask us to delete them, and we delete them when you ask. Anonymous visit and click counts are kept so we can see which pages and buttons people use; they are not tied to your name or email. Email <a href="mailto:dirtysouthmarketingagency@gmail.com">dirtysouthmarketingagency@gmail.com</a>.</p>
 
       <h2>How to ask us to delete your information</h2>
-      <p>Email <a href="mailto:dirtysouthmarketingagency@gmail.com">dirtysouthmarketingagency@gmail.com</a> and tell us what you want removed. You can also call <a href="tel:+14786639259">(478) 663-9259</a>. We’ll delete your form and check-in records from our Google Sheet, and we’ll take your name off the thank-you wall if it’s there.</p>
+      <p>Signed in to Groups, use Delete my account on the dashboard. That removes the Groups profile, Play Store email, points, check-ins, feedback you wrote, quick tests, and invite link. Points are wiped. They are not paid out. Apps you listed in a live group are paused and your name is removed from them. If you can’t sign in, use the <a href="../delete-account/">delete account</a> page or email <a href="mailto:dirtysouthmarketingagency@gmail.com">dirtysouthmarketingagency@gmail.com</a>. You can also call <a href="tel:+14786639259">(478) 663-9259</a>. We’ll also delete form and check-in records from our Google Sheet, and we’ll take your name off the thank-you wall if it’s there.</p>
 
       <h2>Contact</h2>
       <p>Dirty South’s App Lab, Dirty South Marketing Agency, Macon, Georgia.</p>
@@ -133,6 +137,7 @@
         <div class="footer-nav">
           <a href="../#apps-section">Test apps</a>
           <a href="../developers/">Developers</a>
+          <a href="../groups/" data-track-event="footer-groups">Groups</a>
           <a href="../guides/">Guides</a>
           <a href="../check-in/">14-day check-in</a>
           <a href="../production-worksheet/">Production worksheet</a>
@@ -149,7 +154,7 @@
           </nav>
         </div>
       </div>
-      <p class="footer-meta">Support: <a href="mailto:dirtysouthmarketingagency@gmail.com">dirtysouthmarketingagency@gmail.com</a></p>
+      <p class="footer-meta">Support: <a href="mailto:dirtysouthmarketingagency@gmail.com">dirtysouthmarketingagency@gmail.com</a> · <a href="https://ko-fi.com/PLACEHOLDER" target="_blank" rel="noopener noreferrer" data-track-event="kofi-support">Support App Lab on Ko-fi</a> <span class="kofi-note">(optional, gives no points)</span></p>
       <div class="footer-privacy"><span>Privacy policies</span><p class="footer-links">
           <a href="https://dreke20.github.io/whispers26-legal/shrinkpro/privacy.html" target="_blank" rel="noopener noreferrer">ShrinkPro</a>
           <a href="https://dreke20.github.io/SparkQuest/privacy.html" target="_blank" rel="noopener noreferrer">SparkQuest: Date &amp; Co-Op Quests</a>
