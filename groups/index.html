@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <title>App Lab Groups — test for test</title>
+  <meta name="description" content="A free test-for-test group for Android developers who need 12 testers for 14 days. Points have no cash value and are never for ratings or reviews.">
+  <link rel="canonical" href="https://apps.dirtysouthagency.com/groups/">
+  <meta property="og:title" content="App Lab Groups — test for test">
+  <meta property="og:description" content="Earn points by testing other developers’ apps, then spend points to put your app in a group. No cash value. No ratings or reviews.">
+  <meta property="og:url" content="https://apps.dirtysouthagency.com/groups/">
+  <meta property="og:image" content="https://apps.dirtysouthagency.com/assets/applab-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/legal.css">
+  <link rel="stylesheet" href="assets/groups.css">
+  <script src="../assets/ref.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+  <script src="assets/config.js"></script>
+  <script>
+    (function () {
+      var ENDPOINT = "https://applab-analytics.dreke20.workers.dev/event";
+      function send(payload) {
+        try {
+          var body = JSON.stringify(payload);
+          if (navigator.sendBeacon) navigator.sendBeacon(ENDPOINT, body);
+          else fetch(ENDPOINT, { method: "POST", body: body, keepalive: true, mode: "cors", credentials: "omit" });
+        } catch (e) {}
+      }
+      send({ type: "pageview", path: location.pathname + location.search, referrer: document.referrer || "" });
+      document.addEventListener("click", function (e) {
+        var target = e.target && e.target.closest ? e.target.closest("a[data-track-event], button[data-track-event]") : null;
+        if (!target) return;
+        send({ type: "event", name: target.getAttribute("data-track-event"), path: location.pathname + location.search, referrer: target.getAttribute("href") || "" });
+      }, true);
+    })();
+  </script>
+</head>
+<body data-page="home">
+  <div class="bg-fallback" aria-hidden="true"></div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+  <a href="#content" class="skip-link">Skip to content</a>
+  <nav class="site-nav" aria-label="Page">
+    <div class="nav-inner">
+      <a href="../" class="nav-brand">
+        <img src="../assets/applab-logo-256.png" width="30" height="30" alt="">
+        Dirty South’s App Lab
+      </a>
+      <div class="nav-links">
+        <a href="./" aria-current="page">Groups</a>
+        <a href="dashboard/">Dashboard</a>
+        <a href="points/">Points</a>
+        <a href="report/">Report</a>
+        <a href="../developers/">Developers</a>
+        <a href="../feedback/" class="nav-feedback">Feedback</a>
+      </div>
+    </div>
+  </nav>
+  <main id="content" class="legal groups-main">
+    <div class="wrap">
+      <p class="kicker">Test for test · 18+</p>
+      <h1>App Lab Groups</h1>
+      <p class="lede">Developers who need 12 testers for 14 days test each other’s Android apps. You earn points by finishing tests and approved feedback. You spend points to put your own app in a group. Dreke approves every listing by hand.</p>
+      <div id="session-banner"></div>
+      <div class="row">
+        <button class="btn btn-primary js-sign-in" type="button" data-track-event="groups-sign-in">Sign in with Google</button>
+        <a class="btn" href="dashboard/">Dashboard</a>
+      </div>
+      <p id="auth-status" class="status" role="status"></p>
+      <p class="fine">Google sign-in is not connected until the setup steps are done. This page still loads. You must be 18 or older.</p>
+
+      <h2>How a group works</h2>
+      <p>An approved app waits in a queue. A group opens with 13 to 15 members and starts on its own when it reaches 15. An admin can start it once it has at least 13. Each person tests the other apps, so 13 members gives each app 12 testers.</p>
+      <p>For 14 days you install each assigned app from its Play closed test, open it, and check in on this site. The server stamps the day. A check-in on the web is self-reported. The Android app, when it ships, can mark a day verified if you allow usage access and that app was in the foreground for at least 30 seconds.</p>
+      <p>Miss one day and you get a warning. Miss two days in a row and you are marked inactive. Miss three and you are removed. You don’t earn points for an app you didn’t finish. Leaving before the group starts returns the listing points. Leaving after it starts does not.</p>
+      <p class="fine">Google counts testers who stay opted in for 14 days in a row. A check-in here is not the same thing. Compare the report with Play Console. Google alone decides production access.</p>
+
+      <h2>Points</h2>
+      <div class="grid-scroll">
+        <table class="rules">
+          <thead><tr><th>What</th><th>Points</th></tr></thead>
+          <tbody>
+            <tr><td>Sign up, once you confirm you are 18+</td><td><span data-cfg="signup_points">150</span></td></tr>
+            <tr><td>List one app in one group</td><td>−<span data-cfg="list_cost">150</span></td></tr>
+            <tr><td>Finish testing one app for all 14 days</td><td>+<span data-cfg="finish_app_points">10</span></td></tr>
+            <tr><td>Developer-approved feedback, max 1 per app per day</td><td>+<span data-cfg="feedback_points">2</span></td></tr>
+            <tr><td>Tester with no app, when the first group starts</td><td>+<span data-cfg="tester_start_points">20</span></td></tr>
+            <tr><td>Tester with no app, after finishing the group</td><td>+<span data-cfg="tester_finish_points">30</span></td></tr>
+            <tr><td>Invite, each person, after the invitee finishes a group</td><td>+<span data-cfg="invite_points">50</span></td></tr>
+            <tr><td>Approved quick test, max 1 a day and 4 per 14 days</td><td>+<span data-cfg="quick_test_points">15</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <p><strong>Points have no cash value.</strong> They can’t be bought, sold, or transferred, and they are deleted with your account. They are never earned for, or spent on, a Play Store rating or review. This product has no rating or review feature. A Ko-fi tip does not give points, a faster review, or extra testers.</p>
+      </div>
+
+      <h2>What you need for a listing</h2>
+      <ol>
+        <li>The app’s package name and the Play closed-test opt-in link.</li>
+        <li>The tester Google Group you added on that track. The App Lab group is <a href="https://groups.google.com/g/dirtysouth-app-lab-testers">dirtysouth-app-lab-testers</a>.</li>
+        <li>A short note on what testers should try.</li>
+        <li>The setup checklist: group added, countries set, release rolled out, and sent for review if Play asked.</li>
+      </ol>
+      <p>If someone sees “App not found” or “not available in your country,” the usual cause is the tester list, the Google account, the country list, or a release that isn’t rolled out. The <a href="../guides/troubleshooting/">troubleshooting guide</a> walks through those.</p>
+
+      <h2>After day 14</h2>
+      <p>The report shows a check-in grid, labeled verified or self-reported, plus feedback and the change log. A draft of Google’s production-access answers can be written from that data. You edit every answer. The draft is labeled so you check it before you submit. Counts in the report are from check-ins, not from Play Console.</p>
+      <p><a href="../terms/">Terms</a> · <a href="../privacy/">Privacy</a> · <a href="../delete-account/">Delete account</a></p>
+    </div>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand"><img src="../assets/applab-logo-256.png" width="24" height="24" alt="">Built by Dirty South Marketing Agency, Macon GA</div>
+        <div class="footer-nav">
+          <a href="../">App Lab</a>
+          <a href="./" aria-current="page">Groups</a>
+          <a href="dashboard/">Dashboard</a>
+          <a href="../terms/">Terms</a>
+          <a href="../privacy/">Privacy</a>
+          <a href="../delete-account/">Delete account</a>
+        </div>
+      </div>
+      <p class="footer-meta">Support: <a href="mailto:dirtysouthmarketingagency@gmail.com">dirtysouthmarketingagency@gmail.com</a> · <a href="https://ko-fi.com/PLACEHOLDER" data-kofi target="_blank" rel="noopener noreferrer" data-track-event="kofi-support">Support App Lab on Ko-fi</a> <span class="kofi-note">(optional, gives no points)</span></p>
+    </div>
+  </footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <title>Delete your account — Dirty South’s App Lab</title>
+  <meta name="description" content="Ask Dirty South’s App Lab to delete an App Lab Groups account and the data stored for it.">
+  <link rel="canonical" href="https://apps.dirtysouthagency.com/delete-account/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/legal.css">
+  <link rel="stylesheet" href="../groups/assets/groups.css">
+  <script src="../assets/ref.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+  <script src="../groups/assets/config.js"></script>
+  <script>
+    (function () {
+      var ENDPOINT = "https://applab-analytics.dreke20.workers.dev/event";
+      function send(payload) {
+        try {
+          var body = JSON.stringify(payload);
+          if (navigator.sendBeacon) navigator.sendBeacon(ENDPOINT, body);
+          else fetch(ENDPOINT, { method: "POST", body: body, keepalive: true, mode: "cors", credentials: "omit" });
+        } catch (e) {}
+      }
+      send({ type: "pageview", path: location.pathname + location.search, referrer: document.referrer || "" });
+      document.addEventListener("click", function (e) {
+        var target = e.target && e.target.closest ? e.target.closest("a[data-track-event], button[data-track-event]") : null;
+        if (!target) return;
+        send({ type: "event", name: target.getAttribute("data-track-event"), path: location.pathname + location.search, referrer: target.getAttribute("href") || "" });
+      }, true);
+    })();
+  </script>
+</head>
+<body data-page="delete">
+  <div class="bg-fallback" aria-hidden="true"></div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+  <a href="#content" class="skip-link">Skip to content</a>
+  <nav class="site-nav" aria-label="Page">
+    <div class="nav-inner">
+      <a href="../" class="nav-brand"><img src="../assets/applab-logo-256.png" width="30" height="30" alt="">Dirty South’s App Lab</a>
+      <div class="nav-links">
+        <a href="../groups/">Groups</a>
+        <a href="../privacy/">Privacy</a>
+        <a href="./" aria-current="page">Delete account</a>
+      </div>
+    </div>
+  </nav>
+  <main id="content" class="legal groups-main">
+    <div class="wrap">
+      <h1>Delete your account</h1>
+      <p class="lede">This page is for an App Lab Groups account. If you can sign in, the dashboard button deletes the account and its data immediately. If you can’t, send a request and we’ll delete what we can match to this email.</p>
+      <button class="btn btn-danger" id="delete-now" type="button" hidden>Delete the signed-in account now</button>
+      <form id="delete-form" class="stack" action="mailto:dirtysouthmarketingagency@gmail.com" method="post" enctype="text/plain">
+        <label class="field">Email<input name="email" type="email" required autocomplete="email" placeholder="The Google account you used"></label>
+        <label class="field">What should we remove?<textarea name="note" maxlength="500" placeholder="Optional. The Play Store email helps if it differs from the sign-in email."></textarea></label>
+        <button class="btn btn-primary" type="submit">Request deletion</button>
+        <p id="delete-status" class="status" role="status"></p>
+      </form>
+      <p class="fine">Deleting a Groups account removes the profile, Play Store email, points, check-ins, feedback you wrote, quick tests, and invite link. Points are not paid out. They have no cash value. Form submissions on the rest of this website are stored separately. Email <a href="mailto:dirtysouthmarketingagency@gmail.com">dirtysouthmarketingagency@gmail.com</a> to remove those. See the <a href="../privacy/">privacy page</a>.</p>
+    </div>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <p class="footer-meta"><a href="https://ko-fi.com/PLACEHOLDER" target="_blank" rel="noopener noreferrer" data-track-event="kofi-support">Support App Lab on Ko-fi</a> <span class="kofi-note">(optional, gives no points)</span></p>
+    </div>
+  </footer>
+  <script src="../groups/assets/app.js"></script>
+</body>
+</html>

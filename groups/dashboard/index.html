@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <title>Dashboard — App Lab Groups</title>
+  <link rel="canonical" href="https://apps.dirtysouthagency.com/groups/dashboard/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/legal.css">
+  <link rel="stylesheet" href="../assets/groups.css">
+  <script src="../../assets/ref.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+  <script src="../assets/config.js"></script>
+  <script>
+    (function () {
+      var ENDPOINT = "https://applab-analytics.dreke20.workers.dev/event";
+      function send(payload) {
+        try {
+          var body = JSON.stringify(payload);
+          if (navigator.sendBeacon) navigator.sendBeacon(ENDPOINT, body);
+          else fetch(ENDPOINT, { method: "POST", body: body, keepalive: true, mode: "cors", credentials: "omit" });
+        } catch (e) {}
+      }
+      send({ type: "pageview", path: location.pathname + location.search, referrer: document.referrer || "" });
+      document.addEventListener("click", function (e) {
+        var target = e.target && e.target.closest ? e.target.closest("a[data-track-event], button[data-track-event]") : null;
+        if (!target) return;
+        send({ type: "event", name: target.getAttribute("data-track-event"), path: location.pathname + location.search, referrer: target.getAttribute("href") || "" });
+      }, true);
+    })();
+  </script>
+</head>
+<body data-page="dashboard">
+  <div class="bg-fallback" aria-hidden="true"></div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+  <a href="#content" class="skip-link">Skip to content</a>
+  <nav class="site-nav" aria-label="Page">
+    <div class="nav-inner">
+      <a href="../../" class="nav-brand"><img src="../../assets/applab-logo-256.png" width="30" height="30" alt="">Dirty South’s App Lab</a>
+      <div class="nav-links">
+        <a href="../">Groups</a>
+        <a href="./" aria-current="page">Dashboard</a>
+        <a href="../points/">Points</a>
+        <a href="../report/">Report</a>
+        <a href="../admin/">Admin</a>
+      </div>
+    </div>
+  </nav>
+  <main id="content" class="legal groups-main">
+    <div class="wrap" id="screen">
+      <p class="kicker">Signed out</p>
+      <h1>Today’s tests</h1>
+      <p class="lede">Sign in to see the apps assigned to you, check in, send feedback, and manage your listing. Points have no cash value and are never for ratings or reviews.</p>
+      <button class="btn btn-primary js-sign-in" type="button" data-track-event="groups-sign-in">Sign in with Google</button>
+      <p id="auth-status" class="status" role="status"></p>
+      <p class="fine">If Google sign-in isn’t set up yet, this page still loads. Nothing here is counted until you sign in.</p>
+      <p><a href="../">How groups and points work</a></p>
+    </div>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <p class="footer-meta">Support: <a href="mailto:dirtysouthmarketingagency@gmail.com">dirtysouthmarketingagency@gmail.com</a> · <a href="https://ko-fi.com/PLACEHOLDER" data-kofi target="_blank" rel="noopener noreferrer" data-track-event="kofi-support">Support App Lab on Ko-fi</a> <span class="kofi-note">(optional, gives no points)</span></p>
+    </div>
+  </footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

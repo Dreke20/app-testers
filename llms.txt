@@ -29,6 +29,8 @@ Parent organization: Dirty South Marketing Agency (https://dirtysouthagency.com/
 - Feedback: https://apps.dirtysouthagency.com/feedback/
 - Terms of use: https://apps.dirtysouthagency.com/terms/
 - Privacy: https://apps.dirtysouthagency.com/privacy/
+- App Lab Groups: https://apps.dirtysouthagency.com/groups/
+- Delete a Groups account: https://apps.dirtysouthagency.com/delete-account/
 
 Testers can send feedback in the Dirty South App Lab Discord or by email to dirtysouthmarketingagency@gmail.com. Please name the app, the device, and what happened.
 
@@ -62,7 +64,7 @@ Feature overviews (where listed): https://features.dirtysouthagency.com/shrinkpr
 
 For indie Android developers who need 12 testers opted in for 14 days before they can apply for Google Play production access. Listing is free. There is no per-app fee. Requests are approved by hand. A listing can include an app card on App Lab, Google Group and opt-in steps, a tester tracker labeled with the date the count was set, a reminder to open the app daily, and a weekly feedback and bug report.
 
-A points system is coming later: developers would earn points by testing other developers’ apps and spend points to get their own app tested. It is not running. There is a waitlist. There is no points balance yet.
+App Lab Groups (https://apps.dirtysouthagency.com/groups/) is a test-for-test queue. Developers earn points by testing other developers’ apps and spend points to put an app in a group of 13 to 15. Points have no cash value and are never for ratings or reviews. Google decides production access.
 
 App Lab recruits real testers. It does not guarantee a tester count or Google’s approval, and never pays for installs, ratings, or reviews. Nobody trades a rating or a review for a test.
 

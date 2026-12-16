@@ -809,7 +809,7 @@
           "name": "Is it free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Joining a closed test and installing an app is free. Listing your own Android app on App Lab is free too. A points system, where developers earn points by testing other apps and spend points to get their own app tested, is coming later. It is not running yet."
+            "text": "Yes. Joining a closed test and installing an app is free. Listing your own Android app on the App Lab board is free too. App Lab Groups is a separate test-for-test queue: you earn points by testing other apps and spend points to put your app in a group. Points have no cash value and are never for ratings or reviews."
           }
         },
         {
@@ -849,7 +849,7 @@
           "name": "What data does this page collect?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "This page records anonymous page views and clicks on the Join group, Become a tester, and Install buttons (the page path, the button name, the time, and country — not your name, email, or IP address). It also collects information when you send a form or check in as a tester. The feedback form asks which app you mean, a description, and optionally your email, device, and app version so we can follow up. The I’ve joined & opted in form asks for the Google account email you used to join the tester group, and optionally a first name for the thank-you wall. If you arrived with a referral code, that code is stored with the check-in. The listing form asks for your name, email, app name, Play link or package, how many testers you have, and a message. The points waitlist asks for your name, email, and optionally an app name. The build request form asks for your name, email, business or app name, app idea, platform, budget range, timeline, optional management package, and notes. Submissions go to our support inbox and a private list. We don’t sell this information. Opt-in emails are never shown on this page. The 14-day check-in helper and the production worksheet stay in this browser and are not sent to us. Each app also has its own privacy policy, linked on its card and in the footer."
+            "text": "This page records anonymous page views and clicks on the Join group, Become a tester, and Install buttons (the page path, the button name, the time, and country — not your name, email, or IP address). It also collects information when you send a form or check in as a tester. The feedback form asks which app you mean, a description, and optionally your email, device, and app version so we can follow up. The I’ve joined & opted in form asks for the Google account email you used to join the tester group, and optionally a first name for the thank-you wall. If you arrived with a referral code, that code is stored with the check-in. The listing form asks for your name, email, app name, Play link or package, how many testers you have, and a message. App Lab Groups (/groups/) stores a Google sign-in, display name, Play Store email, listings, check-ins, feedback, and a points ledger. You can delete that account from the dashboard or /delete-account/. The build request form asks for your name, email, business or app name, app idea, platform, budget range, timeline, optional management package, and notes. Submissions go to our support inbox and a private list. We don’t sell this information. Opt-in emails are never shown on this page. The 14-day check-in helper and the production worksheet stay in this browser and are not sent to us. Each app also has its own privacy policy, linked on its card and in the footer."
           }
         }
       ]
@@ -905,6 +905,7 @@
         <a href="#how">How it works</a>
         <a href="#apps-section">Apps</a>
         <a href="developers/">Developers</a>
+        <a href="groups/" data-track-event="nav-groups">Groups</a>
         <a href="guides/">Guides</a>
         <a href="#list">List your app</a>
         <a href="#faq">FAQ</a>
@@ -1191,33 +1192,8 @@
         </ul>
         <div class="pricing-tag"><strong>Free</strong> Listing an app does not cost anything.</div>
         <div class="offer-box" id="points">
-          <strong>Coming soon — points</strong>
-          A points system is on the way. Developers will earn points by testing other developers’ apps, and spend points to get their own app tested. It is not running. There is no balance, nothing to buy, and no points to earn yet. Join the waitlist and we will email you when it opens. The waitlist does not list your app.
-        </div>
-        <div class="form-wrap" id="points-waitlist">
-          <h3>Points waitlist</h3>
-          <p>Same inbox as the other forms on this page. We only use your email to say when points open.</p>
-          <form id="points-form" class="feedback-form" novalidate>
-            <div class="hp" aria-hidden="true">
-              <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-            </div>
-            <div class="form-row">
-              <label>
-                Your name
-                <input id="points-name" name="pointsName" type="text" autocomplete="name" required placeholder="Your name">
-              </label>
-              <label>
-                Email
-                <input id="points-email" name="email" type="email" autocomplete="email" required placeholder="Where we can write">
-              </label>
-            </div>
-            <label>
-              App name (optional)
-              <input id="points-app" name="appName" type="text" placeholder="Only if you already have one in mind">
-            </label>
-            <button class="btn btn-primary" type="submit" data-track-event="points-waitlist">Join the points waitlist</button>
-            <p class="form-status" id="points-status" role="status"></p>
-          </form>
+          <strong>App Lab Groups</strong>
+          Test other developers’ apps and earn points, then spend points to put your own app in a group of 13 to 15. Points have no cash value. They are never for ratings or reviews. <a href="groups/" data-track-event="groups-from-list">Open App Lab Groups</a>.
         </div>
         <p class="honest-note">We recruit real testers. We do not guarantee a tester count or Google’s approval, and we never pay for installs, ratings, or reviews. Nobody here trades a rating or a review for a test.</p>
         <div class="form-wrap">
@@ -1456,7 +1432,7 @@
           </details>
           <details>
             <summary>Is it free?</summary>
-            <p>Yes. Joining a closed test and installing an app is free. Listing your own Android app on App Lab is free too. A points system, where developers earn points by testing other apps and spend points to get their own app tested, is coming later. It is not running yet.</p>
+            <p>Yes. Joining a closed test and installing an app is free. Listing your own Android app on the App Lab board is free too. <a href="groups/">App Lab Groups</a> is a separate test-for-test queue: you earn points by testing other apps and spend points to put your app in a group. Points have no cash value and are never for ratings or reviews.</p>
           </details>
           <details>
             <summary>What phone do I need?</summary>
@@ -1476,7 +1452,7 @@
           </details>
           <details>
             <summary>What data does this page collect?</summary>
-            <p>This page records anonymous page views and clicks on the Join group, Become a tester, and Install buttons (the page path, the button name, the time, and country — not your name, email, or IP address). It also collects information when you send a form or check in as a tester. The feedback form asks which app you mean, a description, and optionally your email, device, and app version so we can follow up. The I’ve joined &amp; opted in form asks for the Google account email you used to join the tester group, and optionally a first name for the thank-you wall. If you arrived with a referral code, that code is stored with the check-in. The listing form asks for your name, email, app name, Play link or package, how many testers you have, and a message. The points waitlist asks for your name, email, and optionally an app name. The build request form asks for your name, email, business or app name, app idea, platform, budget range, timeline, optional management package, and notes. Submissions go to our support inbox and a private list. We don’t sell this information. Opt-in emails are never shown on this page. The 14-day check-in helper and the production worksheet stay in this browser and are not sent to us. Each app also has its own privacy policy, linked on its card and in the footer.</p>
+            <p>This page records anonymous page views and clicks on the Join group, Become a tester, and Install buttons (the page path, the button name, the time, and country — not your name, email, or IP address). It also collects information when you send a form or check in as a tester. The feedback form asks which app you mean, a description, and optionally your email, device, and app version so we can follow up. The I’ve joined &amp; opted in form asks for the Google account email you used to join the tester group, and optionally a first name for the thank-you wall. If you arrived with a referral code, that code is stored with the check-in. The listing form asks for your name, email, app name, Play link or package, how many testers you have, and a message. App Lab Groups (/groups/) stores a Google sign-in, display name, Play Store email, listings, check-ins, feedback, and a points ledger. You can delete that account from the dashboard or /delete-account/. The build request form asks for your name, email, business or app name, app idea, platform, budget range, timeline, optional management package, and notes. Submissions go to our support inbox and a private list. We don’t sell this information. Opt-in emails are never shown on this page. The 14-day check-in helper and the production worksheet stay in this browser and are not sent to us. Each app also has its own privacy policy, linked on its card and in the footer.</p>
           </details>
         </div>
       </div>
@@ -1490,6 +1466,7 @@
         <div class="footer-nav">
           <a href="#apps-section">Test apps</a>
           <a href="developers/">Developers</a>
+          <a href="groups/" data-track-event="footer-groups">Groups</a>
           <a href="guides/">Guides</a>
           <a href="check-in/">14-day check-in</a>
           <a href="production-worksheet/">Production worksheet</a>
@@ -1507,7 +1484,7 @@
           </nav>
         </div>
       </div>
-      <p class="footer-meta">Support: <a href="mailto:dirtysouthmarketingagency@gmail.com">dirtysouthmarketingagency@gmail.com</a></p>
+      <p class="footer-meta">Support: <a href="mailto:dirtysouthmarketingagency@gmail.com">dirtysouthmarketingagency@gmail.com</a> · <a href="https://ko-fi.com/PLACEHOLDER" target="_blank" rel="noopener noreferrer" data-track-event="kofi-support">Support App Lab on Ko-fi</a> <span class="kofi-note">(optional, gives no points)</span></p>
       <div class="footer-privacy"><span>Privacy policies</span><p class="footer-links" id="footer-privacy">
           <a href="https://dreke20.github.io/whispers26-legal/shrinkpro/privacy.html" target="_blank" rel="noopener noreferrer">ShrinkPro</a>
           <a href="https://dreke20.github.io/SparkQuest/privacy.html" target="_blank" rel="noopener noreferrer">SparkQuest: Date &amp; Co-Op Quests</a>
